@@ -1,4 +1,4 @@
-import type { Draft, DraftWordCounts, WordCountSession } from "./types";
+import type { CountUnit, Draft, DraftWordCounts, WordCountSession } from "./types";
 import {
   drafts as draftsStore,
   draftWordCounts as draftWordCountsStore,
@@ -37,15 +37,15 @@ const WORD_COUNT_REGEX = (() => {
   );
 })();
 
-function countWords(
+function cleanText(
   text: string,
   removeMarkdown = true,
   removeComments = true
-): number {
-  let textToCount = text;
+): string {
+  let cleaned = text;
 
   if (removeMarkdown) {
-    textToCount = textToCount
+    cleaned = cleaned
       .replace(/`\$?=[^`]+`/g, "") // inline dataview
       .replace(/^---\n.*?\n---\n/s, "") // YAML Header
       .replace(/!?\[(.+)\]\(.+\)/g, "$1") // URLs & Image Captions
@@ -53,12 +53,23 @@ function countWords(
   }
 
   if (removeComments) {
-    textToCount = textToCount
+    cleaned = cleaned
       .replace(/<!--.*?-->/gs, "") // HTML comments
       .replace(/%%.*?%%/gs, ""); // Markdown comments
   }
 
-  return (textToCount.match(WORD_COUNT_REGEX) || []).length;
+  return cleaned;
+}
+
+function countContent(text: string, unit: CountUnit): number {
+  const cleaned = cleanText(text);
+  if (unit === "words") {
+    return (cleaned.match(WORD_COUNT_REGEX) || []).length;
+  } else if (unit === "chars-no-spaces") {
+    return cleaned.replace(/\s/g, "").length;
+  } else {
+    return cleaned.trim().length;
+  }
 }
 
 /**
@@ -79,6 +90,7 @@ export class WritingSessionTracker {
   private startNewSessionsOnNewDays = true;
   private keepSessionCount = 30;
   private countDeletions = false;
+  private countUnit: CountUnit = "words";
   goalsNotifiedFor = new Set();
 
   constructor(
@@ -118,15 +130,16 @@ export class WritingSessionTracker {
         if (status) {
           this.statusBarItem.hidden = this.hideStatusBarSetting;
 
+          const suffix = this.countUnit === "words" ? "w" : "자";
           let statusBarText = "";
           if (status.scene && status.scene !== status.draft) {
-            statusBarText += `${status.scene.toLocaleString()}w scene/`;
+            statusBarText += `${status.scene.toLocaleString()}${suffix} scene/`;
           }
 
           if (status.draft && status.draft !== status.project) {
-            statusBarText += `${status.draft.toLocaleString()}w draft`;
+            statusBarText += `${status.draft.toLocaleString()}${suffix} draft`;
           } else {
-            statusBarText += `${status.project.toLocaleString()}w project`;
+            statusBarText += `${status.project.toLocaleString()}${suffix} project`;
           }
 
           this.statusBarItem.setText(statusBarText);
@@ -145,6 +158,15 @@ export class WritingSessionTracker {
       this.startNewSessionsOnNewDays = s.startNewSessionEachDay;
       this.keepSessionCount = s.keepSessionCount;
       this.countDeletions = s.countDeletionsForGoal;
+
+      const newCountUnit = s.countUnit ?? "words";
+      if (newCountUnit !== this.countUnit) {
+        this.countUnit = newCountUnit;
+        const currentDrafts = get(draftsStore);
+        if (currentDrafts && currentDrafts.length > 0) {
+          this.countWordsInDrafts(currentDrafts);
+        }
+      }
     });
 
     this.unsubscribeSessions = sessionsStore.subscribe((localSessions) => {
@@ -166,7 +188,7 @@ export class WritingSessionTracker {
       const file = this.vault.getAbstractFileByPath(path);
       if (file instanceof TFile) {
         const contents = await this.vault.cachedRead(file);
-        return countWords(contents);
+        return countContent(contents, this.countUnit);
       }
       return 0;
     };

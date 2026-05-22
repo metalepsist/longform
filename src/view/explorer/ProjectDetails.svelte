@@ -20,6 +20,7 @@
   } from "../stores";
   import DraftList from "./DraftList.svelte";
   import { useApp } from "../utils";
+  import { t } from "src/i18n";
 
   const app = useApp();
 
@@ -169,6 +170,18 @@
     }
   }
 
+  $: countUnit = $pluginSettings?.countUnit ?? "words";
+
+  $: wordCountHeading = t("wordCountSectionHeading")(countUnit);
+
+  function formatCount(count: number): string {
+    if (count === undefined) return "";
+    if (countUnit !== "words") {
+      return `${count.toLocaleString()}자`;
+    }
+    return pluralize(count, "word");
+  }
+
   const showNewDraftModal: () => void = getContext("showNewDraftModal");
   function onNewDraft() {
     showNewDraftModal();
@@ -185,7 +198,7 @@
         }}
       >
         <Disclosure collapsed={!showMetdata} />
-        <h4>Project Metadata</h4>
+        <h4>{t("projectMetadataHeading")}</h4>
       </div>
       {#if showMetdata}
         <div>
@@ -243,7 +256,7 @@
       }}
     >
       <Disclosure collapsed={!showWordCount} />
-      <h4>Word Count</h4>
+      <h4>{wordCountHeading}</h4>
     </div>
     {#if showWordCount}
       <div>
@@ -257,20 +270,20 @@
           </div>
         {/if}
         {#if sceneCount}
-          <p title="Word count in this scene of this project.">
+          <p title="Count in this scene of this project.">
             <strong>Scene:</strong>
-            {pluralize(sceneCount, "word")}
+            {formatCount(sceneCount)}
           </p>
         {/if}
         {#if draftCount}
-          <p title="Word count in just this draft of this project.">
+          <p title="Count in just this draft of this project.">
             <strong>Draft:</strong>
-            {pluralize(draftCount, "word")}
+            {formatCount(draftCount)}
           </p>
         {/if}
-        <p title="Word count across all drafts of this project.">
+        <p title="Count across all drafts of this project.">
           <strong>Project:</strong>
-          {pluralize(projectCount, "word")}
+          {formatCount(projectCount)}
         </p>
       </div>
     {/if}
@@ -284,7 +297,7 @@
         }}
       >
         <Disclosure collapsed={!showDrafts} />
-        <h4>Drafts</h4>
+        <h4>{t("draftsHeading")}</h4>
       </div>
       <button type="button" on:click={onNewDraft}>
         <Icon iconName="plus-with-circle" />

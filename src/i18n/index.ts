@@ -1,0 +1,218 @@
+const translations = {
+  en: {
+    // Headings
+    headingComposition: "Composition",
+    headingCompile: "Compile",
+    headingWordCounts: "Count",
+    headingGoal: "Goal",
+    headingSession: "Sessions",
+    headingTroubleshooting: "Troubleshooting",
+    headingCredits: "Credits",
+
+    // ProjectDetails panel
+    projectMetadataHeading: "Project Metadata",
+    wordCountSectionHeading: (unit: string) =>
+      unit === "words" ? "Word Count" : "Count",
+    draftsHeading: "Drafts",
+
+    // Composition
+    newSceneTemplate: "New scene template",
+    newSceneTemplatePlaceholder: "templates/Scene.md",
+    newSceneTemplateDesc:
+      "This file will be used as a template when creating new scenes via the New Scene… field. If you use a templating plugin (Templater or the core plugin) it will be used to process this template. This setting applies to all projects and can be overridden per-project in the Project > Project Metadata settings in the Longform pane.",
+    showSceneNumbers: "Show scene numbers in Scenes tab",
+    showSceneNumbersDesc:
+      "If on, shows numbers for scenes with subscenes separated by periods, e.g. 1.1.2. Create subscenes by dragging a scene to an indent under an existing scene, or us an indent command.",
+    writeSceneIndex: "Write scene index to frontmatter",
+    writeSceneIndexDesc:
+      "If enabled, will add a scene index, and scene number, to the frontmatter of scene files.",
+
+    // Compile
+    userScriptFolder: "User script step folder",
+    userScriptFolderPlaceholder: "my/script/steps/",
+    userScriptFolderDesc:
+      ".js files in this folder will be available as User Script Steps in the Compile panel.",
+    userScriptFolderFooter:
+      "User Script Steps are automatically loaded from this folder. Changes to .js files in this folder are synced with Longform after a slight delay. If your script does not appear here or in the Compile tab, you may have an error in your script—check the dev console for it.",
+    stepsLoaded: (count: number) =>
+      `Loaded ${count} step${count !== 1 ? "s" : ""}:`,
+    noStepsLoaded: "No steps loaded.",
+
+    // Word Counts & Sessions
+    countUnit: "Count unit",
+    countUnitDesc:
+      "Choose how to measure writing progress. 'Words' is the default. Character counts (with or without spaces) are useful for languages like Korean where word boundaries are less meaningful.",
+    countUnitWords: "Words",
+    countUnitCharsWithSpaces: "Characters (with spaces)",
+    countUnitCharsNoSpaces: "Characters (without spaces)",
+    showWordCountInStatusBar: "Show count in status bar",
+    // Goal
+    sessionGoalName: (unit: string) => {
+      if (unit === "chars-with-spaces") return "Session goal: characters with spaces";
+      if (unit === "chars-no-spaces") return "Session goal: characters without spaces";
+      return "Session word count goal";
+    },
+    showWordCountInStatusBarDesc:
+      "Shows the count in the status bar according to the count unit setting. Click the status item to show the focused note's project.",
+    startNewSessionEachDay: "Start new writing sessions each day",
+    startNewSessionEachDayDesc:
+      "You can always manually start a new session by running the Longform: Start New Writing Session command. Turning this off will cause writing sessions to carry over across multiple days until you manually start a new one.",
+    sessionWordCountGoal: "Session word count goal",
+    sessionWordCountGoalDesc:
+      "A number of words to target for a given writing session.",
+    goalAppliesTo: "Goal applies to",
+    goalAppliesToDesc:
+      "You can set your session goal to target all Longform writing, or you can make each project or scene have its own discrete goal.",
+    goalAllProjects: "all projects",
+    goalEachProject: "each project individually",
+    goalEachScene: "each scene or single-scene project",
+    notifyOnGoalReached: "Notify on goal reached",
+    countDeletionsAgainstGoal: "Count deletions against goal",
+    countDeletionsAgainstGoalDesc:
+      "If on, deleting words will count as negative words written. You cannot go below zero for a session.",
+    sessionsToKeep: "Sessions to keep",
+    sessionsToKeepDesc: "Number of sessions to store locally.",
+    storeSessionData: "Store session data",
+    storeSessionDataDesc:
+      "Where your writing session data is stored. By default, data is stored alongside other Longform settings in the plugin's data.json file. You may instead store it in a separate .json file in the plugin folder, or in a file in your vault. You may want to do this for selective sync or git reasons.",
+    sessionStorageWithSettings: "with Longform settings",
+    sessionStoragePluginFolder:
+      "as a .json file in the longform/ plugin folder",
+    sessionStorageVaultFile: "as a file in your vault",
+    sessionStorageFile: "Session storage file",
+    sessionStorageFileDesc:
+      "Location in your vault to store session JSON. Created if does not exist, overwritten if it does.",
+
+    // Troubleshooting
+    waitForSync: "Wait for Obsidian Sync",
+    waitForSyncDesc:
+      "Prevent Longform from running until Obsidian Sync completes its first sync. If you are using Sync, you may want to enable this if you experience issues with scenes disappearing or falsely being shown as new.",
+    enableFallbackWait: "Enable fallback wait",
+    enableFallbackWaitDesc:
+      "If sync status cannot be detected, wait for the time specified below before looking for scenes.",
+    fallbackWaitTime: "Fallback wait time",
+    fallbackWaitTimeDesc:
+      "Time to wait in seconds if sync status cannot be detected.",
+
+    // Credits
+    creditsAuthor:
+      'Longform written and maintained by <a href="https://kevinbarrett.org">Kevin Barrett</a>.',
+    creditsRepo:
+      'Read the source code and report issues at <a href="https://github.com/kevboh/longform">https://github.com/kevboh/longform</a>.',
+    creditsIcon:
+      'Icon made by <a href="https://www.flaticon.com/authors/zlatko-najdenovski" title="Zlatko Najdenovski">Zlatko Najdenovski</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a>.',
+  },
+
+  ko: {
+    // Headings
+    headingComposition: "작성",
+    headingCompile: "컴파일",
+    headingWordCounts: "카운트",
+    headingGoal: "목표",
+    headingSession: "세션",
+    headingTroubleshooting: "문제 해결",
+    headingCredits: "크레딧",
+
+    // ProjectDetails panel
+    projectMetadataHeading: "메타데이터",
+    wordCountSectionHeading: (_unit: string) => "카운트",
+    draftsHeading: "초안",
+
+    // Composition
+    newSceneTemplate: "새 씬 템플릿",
+    newSceneTemplatePlaceholder: "templates/Scene.md",
+    newSceneTemplateDesc:
+      "새 씬 추가 시 이 파일이 템플릿으로 사용됩니다. Templater 또는 기본 템플릿 플러그인을 사용 중이라면 해당 플러그인으로 처리됩니다. 이 설정은 모든 프로젝트에 적용되며, Longform 패널의 프로젝트 > 프로젝트 메타데이터에서 프로젝트별로 재정의할 수 있습니다.",
+    showSceneNumbers: "씬 탭에서 씬 번호 표시",
+    showSceneNumbersDesc:
+      "켜면 씬 번호를 표시하며, 하위 씬은 점으로 구분됩니다 (예: 1.1.2). 기존 씬 아래로 드래그하거나 들여쓰기 명령을 사용해 하위 씬을 만들 수 있습니다.",
+    writeSceneIndex: "프론트매터에 씬 인덱스 쓰기",
+    writeSceneIndexDesc:
+      "활성화하면 씬 파일의 프론트매터에 씬 인덱스와 씬 번호가 추가됩니다.",
+
+    // Compile
+    userScriptFolder: "사용자 스크립트 스텝 폴더",
+    userScriptFolderPlaceholder: "my/script/steps/",
+    userScriptFolderDesc:
+      "이 폴더의 .js 파일이 컴파일 패널에서 사용자 스크립트 스텝으로 사용됩니다.",
+    userScriptFolderFooter:
+      "사용자 스크립트 스텝은 이 폴더에서 자동으로 불러옵니다. 폴더 내 .js 파일 변경 사항은 잠시 후 Longform에 반영됩니다. 스크립트가 여기 또는 컴파일 탭에 나타나지 않으면 스크립트에 오류가 있을 수 있습니다—개발자 콘솔을 확인하세요.",
+    stepsLoaded: (count: number) => `${count}개의 스텝을 불러왔습니다:`,
+    noStepsLoaded: "불러온 스텝이 없습니다.",
+
+    // Word Counts & Sessions
+    countUnit: "카운트 단위",
+    countUnitDesc:
+      "글쓰기 진행 상황을 측정하는 방식을 선택합니다. 한국어는 띄어쓰기 기준 단어보다 글자 수(공백 포함/미포함)가 더 직관적입니다.",
+    countUnitWords: "단어",
+    countUnitCharsWithSpaces: "글자 수 (공백 포함)",
+    countUnitCharsNoSpaces: "글자 수 (공백 미포함)",
+    showWordCountInStatusBar: "상태 표시줄에 카운트 표시",
+    // Goal
+    sessionGoalName: (unit: string) => {
+      if (unit === "chars-with-spaces") return "세션 목표: 공백 포함 글자 수";
+      if (unit === "chars-no-spaces") return "세션 목표: 공백 미포함 글자 수";
+      return "세션 단어 수 목표";
+    },
+    showWordCountInStatusBarDesc:
+      "카운트 단위 설정에 따라 상태 표시줄에 카운트를 표시합니다. 상태 항목을 클릭하면 현재 노트의 프로젝트를 표시합니다.",
+    startNewSessionEachDay: "매일 새 쓰기 세션 시작",
+    startNewSessionEachDayDesc:
+      "언제든지 'Longform: 새 쓰기 세션 시작' 명령으로 수동으로 새 세션을 시작할 수 있습니다. 이 옵션을 끄면 수동으로 새 세션을 시작할 때까지 세션이 여러 날에 걸쳐 이어집니다.",
+    sessionWordCountGoal: "세션 단어 수 목표",
+    sessionWordCountGoalDesc: "한 세션 동안 달성할 목표 수치입니다.",
+    goalAppliesTo: "목표 적용 범위",
+    goalAppliesToDesc:
+      "세션 목표를 모든 Longform 작성에 적용하거나, 각 프로젝트 또는 씬에 개별 목표를 설정할 수 있습니다.",
+    goalAllProjects: "모든 프로젝트",
+    goalEachProject: "각 프로젝트 개별",
+    goalEachScene: "각 씬 또는 단일 씬 프로젝트",
+    notifyOnGoalReached: "목표 달성 시 알림",
+    countDeletionsAgainstGoal: "삭제도 작성량에 포함",
+    countDeletionsAgainstGoalDesc:
+      "켜면 단어를 지울 때 작성량이 그만큼 줄어듭니다. 세션 합계는 0 미만으로 내려가지 않습니다.",
+    sessionsToKeep: "보관할 세션 수",
+    sessionsToKeepDesc: "기기에 보관할 최대 세션 수입니다.",
+    storeSessionData: "세션 데이터 저장 위치",
+    storeSessionDataDesc:
+      "쓰기 세션 데이터가 저장되는 위치입니다. 기본적으로 플러그인의 data.json에 Longform 설정과 함께 저장됩니다. 플러그인 폴더의 별도 .json 파일이나 볼트 내 파일에 저장할 수도 있습니다 (선택적 동기화 또는 git 사용 시 유용합니다).",
+    sessionStorageWithSettings: "Longform 설정과 함께",
+    sessionStoragePluginFolder: "longform/ 플러그인 폴더의 .json 파일로",
+    sessionStorageVaultFile: "볼트 내 파일로",
+    sessionStorageFile: "세션 저장 파일",
+    sessionStorageFileDesc:
+      "세션 데이터를 저장할 볼트 내 파일 경로입니다. 파일이 없으면 생성되고, 있으면 덮어씁니다.",
+
+    // Troubleshooting
+    waitForSync: "Obsidian Sync 대기",
+    waitForSyncDesc:
+      "Obsidian Sync의 첫 번째 동기화가 완료될 때까지 Longform 실행을 지연합니다. Sync 사용 중 씬이 사라지거나 새 씬으로 잘못 표시되는 문제가 있다면 활성화를 권장합니다.",
+    enableFallbackWait: "동기화 감지 실패 시 대기",
+    enableFallbackWaitDesc:
+      "동기화 상태를 감지할 수 없는 경우 씬을 불러오기 전에 아래 시간만큼 대기합니다.",
+    fallbackWaitTime: "대기 시간 (초)",
+    fallbackWaitTimeDesc:
+      "동기화 상태를 감지할 수 없을 때 대기할 시간(초)입니다.",
+
+    // Credits
+    creditsAuthor:
+      'Longform은 <a href="https://kevinbarrett.org">Kevin Barrett</a>이 작성 및 유지 관리합니다.',
+    creditsRepo:
+      '소스 코드 및 이슈 보고: <a href="https://github.com/kevboh/longform">https://github.com/kevboh/longform</a>.',
+    creditsIcon:
+      '아이콘 제작: <a href="https://www.flaticon.com/authors/zlatko-najdenovski" title="Zlatko Najdenovski">Zlatko Najdenovski</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a>.',
+  },
+} as const;
+
+type TranslationKey = keyof typeof translations.en;
+type Locale = keyof typeof translations;
+
+function getLocale(): Locale {
+  const lang = window.moment?.locale() ?? "en";
+  return lang.startsWith("ko") ? "ko" : "en";
+}
+
+export function t<K extends TranslationKey>(key: K): (typeof translations.en)[K] {
+  const locale = getLocale();
+  return (translations[locale] as typeof translations.en)[key];
+}

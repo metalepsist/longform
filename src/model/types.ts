@@ -78,6 +78,8 @@ export type WordCountSession = {
   >;
 };
 
+export type CountUnit = "words" | "chars-with-spaces" | "chars-no-spaces";
+
 export interface LongformPluginSettings {
   version: number;
   selectedDraftVaultPath: string | null;
@@ -99,6 +101,7 @@ export interface LongformPluginSettings {
   fallbackWaitEnabled: boolean;
   fallbackWaitTime: number;
   writeProperty: boolean;
+  countUnit: CountUnit;
   // DEPRECATED. To be removed in future, needed now for migrations.
   projects: {
     [path: string]: {
@@ -132,6 +135,7 @@ export const DEFAULT_SETTINGS: LongformPluginSettings = {
   waitForSync: false,
   fallbackWaitEnabled: true,
   fallbackWaitTime: 5,
+  countUnit: "words",
 };
 
 export const TRACKED_SETTINGS_PATHS: (keyof LongformPluginSettings)[] = [
@@ -155,6 +159,7 @@ export const TRACKED_SETTINGS_PATHS: (keyof LongformPluginSettings)[] = [
   "fallbackWaitEnabled",
   "fallbackWaitTime",
   "writeProperty",
+  "countUnit",
 ];
 
 export const PASSTHROUGH_SAVE_SETTINGS_PATHS: (keyof LongformPluginSettings)[] =
@@ -175,4 +180,5 @@ export const PASSTHROUGH_SAVE_SETTINGS_PATHS: (keyof LongformPluginSettings)[] =
     "fallbackWaitEnabled",
     "fallbackWaitTime",
     "writeProperty",
+    "countUnit",
   ];
