@@ -208,8 +208,8 @@
     animation: 150,
     ghostClass: "step-ghost",
     dragClass: "step-drag",
-    // The remove button can be pressed but does not start a drag.
-    filter: ".longform-remove-step-button",
+    // The remove button and option inputs can be used but do not start a drag.
+    filter: ".longform-remove-step-button, input, textarea",
     preventOnFilter: false,
   };
 
