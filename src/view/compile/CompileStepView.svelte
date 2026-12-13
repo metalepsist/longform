@@ -187,10 +187,6 @@
     padding: var(--size-4-2) var(--size-4-3) var(--size-4-2) var(--size-4-6);
   }
 
-    .longform-compile-step-description .solo {
-      padding-right: var(--size-4-6);
-    }
-
   .longform-compile-step-options {
     padding: var(--size-4-1) 0 var(--size-4-3);
   }
