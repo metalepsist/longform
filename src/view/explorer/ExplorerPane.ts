@@ -204,12 +204,12 @@ export class ExplorerPane extends ItemView {
         const menu = new Menu();
         menu.addSeparator();
         menu.addItem((item) => {
-          item.setTitle("Rename");
+          item.setTitle(t("renameScene"));
           item.setIcon("pencil");
           item.onClick(onRename);
         });
         menu.addItem((item) => {
-          item.setTitle("Delete");
+          item.setTitle(t("deleteScene"));
           item.setIcon("trash");
           item.onClick(async () => {
             if (file) {
@@ -218,22 +218,22 @@ export class ExplorerPane extends ItemView {
           });
         });
         menu.addItem((item) => {
-          item.setTitle("Open in new pane");
+          item.setTitle(t("openSceneInNewTab"));
           item.setIcon("vertical-split");
           item.onClick(() => this.app.workspace.openLinkText(path, "/", true));
         });
         menu.addItem((item) => {
-          item.setTitle("Add new scene above");
+          item.setTitle(t("addSceneAbove"));
           item.setIcon("document");
           item.onClick(() => addRelativeScene("before", file));
         });
         menu.addItem((item) => {
-          item.setTitle("Add new scene below");
+          item.setTitle(t("addSceneBelow"));
           item.setIcon("document");
           item.onClick(() => addRelativeScene("after", file));
         });
         menu.addItem((item) => {
-          item.setTitle("Ignore note in Longform");
+          item.setTitle(t("ignoreScene"));
           item.setIcon("minus-circle");
           item.onClick(() =>
             ignoreScene(

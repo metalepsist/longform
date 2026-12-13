@@ -9,6 +9,7 @@ import type {
 import { selectedTab } from "src/view/stores";
 import NewProjectModal from "./NewProjectModal.svelte";
 import { appContext } from "src/view/utils";
+import { t } from "src/i18n";
 
 export default class NewProjectModalContainer extends Modal {
   private parent: TFolder;
@@ -21,7 +22,7 @@ export default class NewProjectModalContainer extends Modal {
   onOpen(): void {
     const { contentEl } = this;
 
-    contentEl.createEl("h1", { text: "Create Project" }, (el) => {
+    contentEl.createEl("h1", { text: t("newProjectHeading") }, (el) => {
       el.style.margin = "0 0 var(--size-4-4) 0";
     });
     const entrypoint = contentEl.createDiv("longform-add-create-project-root");

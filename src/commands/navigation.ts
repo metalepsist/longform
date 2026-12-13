@@ -22,6 +22,7 @@ import type LongformPlugin from "src/main";
 import type { Draft } from "src/model/types";
 import { draftTitle } from "src/model/draft-utils";
 import { JumpModal } from "./helpers";
+import { t } from "src/i18n";
 
 const checkForLocation = (
   checking: boolean,
@@ -39,7 +40,7 @@ const checkForLocation = (
 
 export const previousScene: CommandBuilder = (plugin) => ({
   id: "longform-previous-scene",
-  name: "Previous scene",
+  name: t("commandPreviousScene"),
   editorCheckCallback: (checking: boolean) =>
     checkForLocation(
       checking,
@@ -53,7 +54,7 @@ export const previousScene: CommandBuilder = (plugin) => ({
 
 export const previousSceneAtIndent: CommandBuilder = (plugin) => ({
   id: "longform-previous-scene-at-level",
-  name: "Previous scene at indent level",
+  name: t("commandPreviousSceneAtIndent"),
   editorCheckCallback: (checking: boolean) =>
     checkForLocation(
       checking,
@@ -67,7 +68,7 @@ export const previousSceneAtIndent: CommandBuilder = (plugin) => ({
 
 export const nextScene: CommandBuilder = (plugin) => ({
   id: "longform-next-scene",
-  name: "Next scene",
+  name: t("commandNextScene"),
   editorCheckCallback: (checking: boolean) =>
     checkForLocation(
       checking,
@@ -81,7 +82,7 @@ export const nextScene: CommandBuilder = (plugin) => ({
 
 export const nextSceneAtIndent: CommandBuilder = (plugin) => ({
   id: "longform-next-scene-at-level",
-  name: "Next scene at indent level",
+  name: t("commandNextSceneAtIndent"),
   editorCheckCallback: (checking: boolean) =>
     checkForLocation(
       checking,
@@ -95,7 +96,7 @@ export const nextSceneAtIndent: CommandBuilder = (plugin) => ({
 
 export const focusCurrentDraft: CommandBuilder = () => ({
   id: "longform-focus-current-draft",
-  name: "Open current note’s project",
+  name: t("commandFocusCurrentDraft"),
   editorCheckCallback(checking) {
     const path = get(activeFile).path;
     const drafts = get(draftsStore);
@@ -134,7 +135,7 @@ const showLeaf = (plugin: LongformPlugin) => {
 
 export const showLongform: CommandBuilder = (plugin) => ({
   id: "longform-show-view",
-  name: "Open Longform pane",
+  name: t("commandShowLongform"),
   callback: () => {
     showLeaf(plugin);
   },
@@ -142,7 +143,7 @@ export const showLongform: CommandBuilder = (plugin) => ({
 
 export const jumpToProject: CommandBuilder = (plugin) => ({
   id: "longform-jump-to-project",
-  name: "Jump to project",
+  name: t("commandJumpToProject"),
   callback: () => {
     const projectCallback = (project: Draft[]) => {
       if (project && project.length > 0) {
@@ -163,15 +164,15 @@ export const jumpToProject: CommandBuilder = (plugin) => ({
             [
               {
                 command: "↑↓",
-                purpose: "to navigate",
+                purpose: t("hintNavigate"),
               },
               {
                 command: "↵",
-                purpose: "to open in Longform",
+                purpose: t("hintOpenInLongform"),
               },
               {
                 command: "esc",
-                purpose: "to dismiss",
+                purpose: t("hintDismiss"),
               },
             ],
             (vaultPath) => {
@@ -196,15 +197,15 @@ export const jumpToProject: CommandBuilder = (plugin) => ({
       [
         {
           command: "↑↓",
-          purpose: "to navigate",
+          purpose: t("hintNavigate"),
         },
         {
           command: "↵",
-          purpose: "to open in Longform",
+          purpose: t("hintOpenInLongform"),
         },
         {
           command: "esc",
-          purpose: "to dismiss",
+          purpose: t("hintDismiss"),
         },
       ],
       projectCallback
@@ -214,7 +215,7 @@ export const jumpToProject: CommandBuilder = (plugin) => ({
 
 export const jumpToScene: CommandBuilder = (plugin) => ({
   id: "longform-jump-to-scene",
-  name: "Jump to scene in current project",
+  name: t("commandJumpToScene"),
   checkCallback(checking) {
     const currentDraft = get(selectedDraft);
     if (
@@ -239,19 +240,19 @@ export const jumpToScene: CommandBuilder = (plugin) => ({
       [
         {
           command: "↑↓",
-          purpose: "to navigate",
+          purpose: t("hintNavigate"),
         },
         {
           command: "↵",
-          purpose: "to open",
+          purpose: t("hintOpen"),
         },
         {
           command: "cmd ↵",
-          purpose: "to open in a new pane",
+          purpose: t("hintOpenInNewTab"),
         },
         {
           command: "esc",
-          purpose: "to dismiss",
+          purpose: t("hintDismiss"),
         },
       ],
       (scene: string, modEvent: boolean | PaneType) => {
@@ -266,7 +267,7 @@ export const jumpToScene: CommandBuilder = (plugin) => ({
 
 export const revealProjectFolder: CommandBuilder = (plugin) => ({
   id: "longform-reveal-project-folder",
-  name: "Reveal current project in navigation",
+  name: t("commandRevealProjectFolder"),
   checkCallback(checking) {
     const path = get(selectedDraftVaultPath);
     if (checking) {
@@ -294,7 +295,7 @@ export const revealProjectFolder: CommandBuilder = (plugin) => ({
 
 export const focusNewSceneField: CommandBuilder = (plugin) => ({
   id: "longform-focus-new-scene-field",
-  name: "Focus new scene field",
+  name: t("commandFocusNewSceneField"),
   checkCallback(checking) {
     const draft = get(selectedDraft);
     if (checking) {

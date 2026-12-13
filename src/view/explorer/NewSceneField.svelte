@@ -2,6 +2,7 @@
   import { getContext } from "svelte";
   import { selectedDraft } from "src/model/stores";
   import { invalidFilenameCharacters, isValidFilename } from "../utils";
+  import { t } from "src/i18n";
 
   let newSceneName: string = "";
   let newSceneInput: HTMLElement;
@@ -16,9 +17,9 @@
     if (newSceneName.length === 0) {
       error = null;
     } else if (sceneNames.contains(newSceneName)) {
-      error = "A scene with this name already exists in this draft.";
+      error = t("sceneNameTaken");
     } else if (!isValidFilename(newSceneName)) {
-      error = `A scene name cannot contain the characters: ${invalidFilenameCharacters()}`;
+      error = t("sceneNameInvalid")(invalidFilenameCharacters());
     } else {
       error = null;
     }
@@ -38,7 +39,7 @@
   <input
     id="new-scene"
     type="text"
-    placeholder="New Scene"
+    placeholder={t("newScenePlaceholder")}
     bind:value={newSceneName}
     bind:this={newSceneInput}
     on:keydown={(e) => {

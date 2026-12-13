@@ -93,7 +93,7 @@
   {:else}
     <p>
       {t("noProjectsHint")}
-      <code>Create Longform Project.</code>
+      <code>{t("createLongformProject")}.</code>
     </p>
   {/if}
 </div>

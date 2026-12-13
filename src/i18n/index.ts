@@ -24,6 +24,96 @@ const translations = {
     noProjectsHint:
       "To begin, find or create a folder somewhere in your vault in which you would like to create your novel. Right-click it and select",
 
+    // Scenes tab
+    newScenePlaceholder: "New Scene",
+    sceneNameTaken: "A scene with this name already exists in this draft.",
+    sceneNameInvalid: (characters: string) =>
+      `A scene name cannot contain the characters: ${characters}`,
+    unknownFilesFound: (count: number) =>
+      `Longform has found ${count} new file${
+        count === 1 ? "" : "s"
+      } in your scenes folder.`,
+    addAllFiles: "Add all",
+    ignoreAllFiles: "Ignore all",
+    addFile: "Add",
+    ignoreFile: "Ignore",
+    renameScene: "Rename",
+    deleteScene: "Delete",
+    openSceneInNewTab: "Open in new pane",
+    addSceneAbove: "Add new scene above",
+    addSceneBelow: "Add new scene below",
+    ignoreScene: "Ignore note in Longform",
+    undidSceneReorder: "Undid scene reordering",
+    redidSceneReorder: "Redid scene reordering",
+
+    // New Draft dialog. The summary runs: lead, copied (if on), from, draft, at, path.
+    newDraftHeading: (project: string) => `New Draft of ${project}`,
+    newDraftDesc:
+      "Create a new version of this project. Use the name/version field below to give your draft an internal name that describes it relative to the larger project.",
+    newDraftName: "Draft Name/Version",
+    newDraftNamePlaceholder: "Version 5_final",
+    copyScenes: "Copy Scenes",
+    copyScenesDesc:
+      "If on, all scenes in the current draft will be copied to the new one.",
+    newDraftSummary: {
+      lead: "You are creating a new draft",
+      copied: "with copied scenes",
+      from: "from your current draft",
+      at: " at",
+    },
+    create: "Create",
+
+    // New Project dialog. The folder menu item is also named in noProjectsHint.
+    createLongformProject: "Create Longform Project",
+    newProjectHeading: "Create Project",
+    formatMulti: "Multi",
+    formatSingle: "Single",
+    multiSceneIntro: {
+      before: "A ",
+      term: "multi-scene project",
+      after:
+        " is comprised of many ordered notes, called “scenes,” that you can combine together into your manuscript. It also includes an index file, the YAML frontmatter of which is used by Longform to track your project.",
+    },
+    multiSceneFolderDesc:
+      "Because this project type involves multiple notes, Longform will create an enclosing folder for your project and its scenes. You can always rename the folder, the index file, or both.",
+    singleSceneIntro: {
+      before: "A ",
+      term: "single-scene project",
+      after:
+        " is a single note, perhaps a short story or essay, that includes its own YAML frontmatter which is used by Longform to track your project.",
+    },
+    newProjectTitlePlaceholder: "My Project Title",
+    newProjectSummary: { before: "You are creating a ", after: " at" },
+
+    // Command names. Obsidian shows them after "Longform: ".
+    commandCompileCurrent: "Compile current project with current workflow",
+    commandCompileSelection: "Compile project…",
+    commandFocusCurrentDraft: "Open current note’s project",
+    commandPreviousScene: "Previous scene",
+    commandPreviousSceneAtIndent: "Previous scene at indent level",
+    commandNextScene: "Next scene",
+    commandNextSceneAtIndent: "Next scene at indent level",
+    commandIndentScene: "Indent scene",
+    commandUnindentScene: "Unindent scene",
+    commandJumpToProject: "Jump to project",
+    commandJumpToScene: "Jump to scene in current project",
+    commandShowLongform: "Open Longform pane",
+    commandRevealProjectFolder: "Reveal current project in navigation",
+    commandFocusNewSceneField: "Focus new scene field",
+    commandInsertMultiScene: "Insert multi-scene frontmatter",
+    commandInsertSingleScene: "Insert single-scene frontmatter",
+    commandStartNewSession: "Start new writing session",
+
+    // Key hints in the project, draft, workflow and scene choosers
+    hintNavigate: "to navigate",
+    hintChooseDraft: "to choose draft",
+    hintChooseWorkflow: "to choose workflow",
+    hintCompile: "to compile",
+    hintOpenInLongform: "to open in Longform",
+    hintOpen: "to open",
+    hintOpenInNewTab: "to open in a new pane",
+    hintDismiss: "to dismiss",
+
     // Project tab
     projectTitle: "Title",
     sceneFolder: "Scene Folder",
@@ -214,6 +304,93 @@ const translations = {
     tabLabels: { Scenes: "씬", Project: "프로젝트", Compile: "컴파일" },
     noProjectsHint:
       "시작하려면 소설을 쓸 폴더를 볼트에서 찾거나 새로 만드세요. 그런 다음 폴더를 우클릭하고 이 메뉴를 선택하세요:",
+
+    // Scenes tab
+    newScenePlaceholder: "새 씬",
+    sceneNameTaken: "이 초안에 같은 이름의 씬이 이미 있습니다.",
+    sceneNameInvalid: (characters: string) =>
+      `씬 이름에는 다음 문자를 쓸 수 없습니다: ${characters}`,
+    unknownFilesFound: (count: number) =>
+      `씬 폴더에서 새 파일 ${count}개를 찾았습니다.`,
+    addAllFiles: "모두 추가",
+    ignoreAllFiles: "모두 무시",
+    addFile: "추가",
+    ignoreFile: "무시",
+    renameScene: "이름 변경",
+    deleteScene: "삭제",
+    openSceneInNewTab: "새 탭에서 열기",
+    addSceneAbove: "위에 새 씬 추가",
+    addSceneBelow: "아래에 새 씬 추가",
+    ignoreScene: "Longform에서 이 노트 무시",
+    undidSceneReorder: "씬 순서 변경을 취소했습니다.",
+    redidSceneReorder: "씬 순서 변경을 다시 적용했습니다.",
+
+    // New Draft dialog. The summary runs: lead, copied (if on), from, draft, at, path.
+    newDraftHeading: (project: string) => `"${project}" 새 초안`,
+    newDraftDesc:
+      "이 프로젝트의 새 버전을 만듭니다. 프로젝트의 다른 초안과 구별할 수 있는 이름이나 버전을 아래에 입력하세요.",
+    newDraftName: "초안 이름/버전",
+    newDraftNamePlaceholder: "버전 5_최종",
+    copyScenes: "씬 복사",
+    copyScenesDesc: "켜면 현재 초안의 모든 씬을 새 초안으로 복사합니다.",
+    newDraftSummary: {
+      lead: "새 초안을 만듭니다.",
+      copied: "씬도 함께 복사합니다.",
+      from: "현재 초안:",
+      at: ", 새 초안 경로:",
+    },
+    create: "만들기",
+
+    // New Project dialog. The folder menu item is also named in noProjectsHint.
+    createLongformProject: "Longform 프로젝트 만들기",
+    newProjectHeading: "프로젝트 만들기",
+    formatMulti: "다중 씬",
+    formatSingle: "단일 씬",
+    multiSceneIntro: {
+      before: "",
+      term: "다중 씬 프로젝트",
+      after:
+        "는 ‘씬’이라고 부르는 여러 노트를 순서대로 엮어 하나의 원고로 합칠 수 있는 프로젝트입니다. 인덱스 파일도 포함되며, Longform은 이 파일의 YAML 프론트매터로 프로젝트를 관리합니다.",
+    },
+    multiSceneFolderDesc:
+      "이 유형은 노트를 여러 개 사용하므로 Longform이 프로젝트와 씬을 담을 폴더를 만듭니다. 폴더와 인덱스 파일의 이름은 언제든지 바꿀 수 있습니다.",
+    singleSceneIntro: {
+      before: "",
+      term: "단일 씬 프로젝트",
+      after:
+        "는 단편 소설이나 에세이처럼 노트 하나로 이루어진 프로젝트입니다. Longform은 이 노트의 YAML 프론트매터로 프로젝트를 관리합니다.",
+    },
+    newProjectTitlePlaceholder: "내 프로젝트 제목",
+    newProjectSummary: { before: "", after: "를 만듭니다. 경로:" },
+
+    // Command names. Obsidian shows them after "Longform: ".
+    commandCompileCurrent: "현재 프로젝트를 현재 워크플로로 컴파일",
+    commandCompileSelection: "프로젝트 컴파일…",
+    commandFocusCurrentDraft: "현재 노트의 프로젝트 선택",
+    commandPreviousScene: "이전 씬으로 이동",
+    commandPreviousSceneAtIndent: "같은 들여쓰기 단계의 이전 씬으로 이동",
+    commandNextScene: "다음 씬으로 이동",
+    commandNextSceneAtIndent: "같은 들여쓰기 단계의 다음 씬으로 이동",
+    commandIndentScene: "씬 들여쓰기",
+    commandUnindentScene: "씬 내어쓰기",
+    commandJumpToProject: "프로젝트로 이동",
+    commandJumpToScene: "현재 프로젝트의 씬으로 이동",
+    commandShowLongform: "패널 열기",
+    commandRevealProjectFolder: "파일 탐색기에서 현재 프로젝트 보기",
+    commandFocusNewSceneField: "새 씬 입력란으로 이동",
+    commandInsertMultiScene: "다중 씬 프론트매터 삽입",
+    commandInsertSingleScene: "단일 씬 프론트매터 삽입",
+    commandStartNewSession: "새 쓰기 세션 시작",
+
+    // Key hints in the project, draft, workflow and scene choosers
+    hintNavigate: "이동",
+    hintChooseDraft: "초안 선택으로",
+    hintChooseWorkflow: "워크플로 선택으로",
+    hintCompile: "컴파일",
+    hintOpenInLongform: "Longform에서 열기",
+    hintOpen: "열기",
+    hintOpenInNewTab: "새 탭에서 열기",
+    hintDismiss: "닫기",
 
     // Project tab
     projectTitle: "제목",

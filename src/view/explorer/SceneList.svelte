@@ -18,6 +18,7 @@
   import { scenePath } from "src/model/scene-navigation";
   import { selectElementContents, useApp } from "../utils";
   import { addAll, addScene, ignoreAll, ignoreScene } from "./scene-menu-items";
+  import { t } from "src/i18n";
 
   const app = useApp();
 
@@ -310,7 +311,9 @@
       const newScenes = sceneHistory[undoIndex].scenes;
       ($drafts[currentDraftIndex] as MultipleSceneDraft).scenes = newScenes;
 
-      new Notice(`${type === "undo" ? "Undid" : "Redid"} scene reordering`);
+      new Notice(
+        t(type === "undo" ? "undidSceneReorder" : "redidSceneReorder")
+      );
     }
     return false;
   });
@@ -402,18 +405,15 @@
     <div id="longform-unknown-files-wizard">
       <div class="longform-unknown-inner">
         <p class="longform-unknown-explanation">
-          Longform has found {$selectedDraft.unknownFiles.length} new file{$selectedDraft
-            .unknownFiles.length === 1
-            ? ""
-            : "s"} in your scenes folder.
+          {t("unknownFilesFound")($selectedDraft.unknownFiles.length)}
         </p>
         <div>
           <button class="longform-unknown-add" on:click={() => doWithAll("add")}
-            >Add all</button
+            >{t("addAllFiles")}</button
           >
           <button
             class="longform-unknown-ignore"
-            on:click={() => doWithAll("ignore")}>Ignore all</button
+            on:click={() => doWithAll("ignore")}>{t("ignoreAllFiles")}</button
           >
         </div>
         <ul>
@@ -424,12 +424,12 @@
                 <div>
                   <button
                     class="longform-unknown-add"
-                    on:click={() => doWithUnknown(fileName, "add")}>Add</button
+                    on:click={() => doWithUnknown(fileName, "add")}>{t("addFile")}</button
                   >
                   <button
                     class="longform-unknown-ignore"
                     on:click={() => doWithUnknown(fileName, "ignore")}
-                    >Ignore</button
+                    >{t("ignoreFile")}</button
                   >
                 </div>
               </div>

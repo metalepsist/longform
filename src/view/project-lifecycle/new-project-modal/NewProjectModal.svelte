@@ -1,6 +1,7 @@
 <script lang="ts">
   import { normalizePath, type TFolder } from "obsidian";
   import { getContext } from "svelte";
+  import { t } from "src/i18n";
 
   export let parent: TFolder;
   let type: "scenes" | "single" = "scenes";
@@ -37,42 +38,40 @@
       class:selected={type === "scenes"}
       on:click={() => {
         type = "scenes";
-      }}>Multi</button
+      }}>{t("formatMulti")}</button
     >
     <button
       type="button"
       class:selected={type === "single"}
       on:click={() => {
         type = "single";
-      }}>Single</button
+      }}>{t("formatSingle")}</button
     >
   </div>
   <div>
     {#if type === "scenes"}
       <p>
-        A <i>multi-scene project</i> is comprised of many ordered notes, called “scenes,”
-        that you can combine together into your manuscript. It also includes an index
-        file, the YAML frontmatter of which is used by Longform to track your project.
+        {t("multiSceneIntro").before}<i>{t("multiSceneIntro").term}</i>{t(
+          "multiSceneIntro"
+        ).after}
       </p>
       <p>
-        Because this project type involves multiple notes, Longform will create
-        an enclosing folder for your project and its scenes. You can always
-        rename the folder, the index file, or both.
+        {t("multiSceneFolderDesc")}
       </p>
     {:else}
       <p>
-        A <i>single-scene project</i> is a single note, perhaps a short story or
-        essay, that includes its own YAML frontmatter which is used by Longform to
-        track your project.
+        {t("singleSceneIntro").before}<i>{t("singleSceneIntro").term}</i>{t(
+          "singleSceneIntro"
+        ).after}
       </p>
     {/if}
   </div>
   <div>
-    <label for="longform-new-project-title">Title</label>
+    <label for="longform-new-project-title">{t("projectTitle")}</label>
     <input
       id="longform-new-project-title"
       type="text"
-      placeholder="My Project Title"
+      placeholder={t("newProjectTitlePlaceholder")}
       bind:value={title}
       on:keydown={(e) => {
         if (e.key === "Enter") {
@@ -84,14 +83,14 @@
   <div>
     {#if valid}
       <p class="create-project-prompt">
-        You are creating a <b
-          >{type === "scenes" ? "multi-scene" : "single-scene"} project</b
-        >
-        at
+        {t("newProjectSummary").before}<b
+          >{t(type === "scenes" ? "multiSceneIntro" : "singleSceneIntro")
+            .term}</b
+        >{t("newProjectSummary").after}
         <span class="target-path">{draftPath}</span>
       </p>
       <div class="project-creation-container">
-        <button type="button" on:click={onCreateProject}>Create</button>
+        <button type="button" on:click={onCreateProject}>{t("create")}</button>
       </div>
     {/if}
   </div>

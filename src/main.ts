@@ -52,6 +52,7 @@ import { draftForPath } from "./model/scene-navigation";
 import { WritingSessionTracker } from "./model/writing-session-tracker";
 import NewProjectModal from "./view/project-lifecycle/new-project-modal";
 import { LongformAPI } from "./api/LongformAPI";
+import { t } from "./i18n";
 
 const LONGFORM_LEAF_CLASS = "longform-leaf";
 
@@ -90,7 +91,7 @@ export default class LongformPlugin extends Plugin {
         }
         menu.addItem((item) => {
           item
-            .setTitle("Create Longform Project")
+            .setTitle(t("createLongformProject"))
             .setIcon(ICON_NAME)
             .onClick(() => {
               new NewProjectModal(this.app, file).open();

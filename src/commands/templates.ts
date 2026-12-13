@@ -11,6 +11,7 @@ import type {
   MultipleSceneDraft,
   SingleSceneDraft,
 } from "src/model/types";
+import { t } from "src/i18n";
 
 const callbackForFormat = (
   format: "scenes" | "single",
@@ -70,7 +71,7 @@ const callbackForFormat = (
 
 export const insertMultiSceneTemplate: CommandBuilder = (_plugin) => ({
   id: "longform-insert-multi-scene",
-  name: "Insert multi-scene frontmatter",
+  name: t("commandInsertMultiScene"),
   editorCheckCallback(checking, editor, view) {
     const result = callbackForFormat("scenes", checking, editor, view);
     return result;
@@ -79,7 +80,7 @@ export const insertMultiSceneTemplate: CommandBuilder = (_plugin) => ({
 
 export const insertSingleSceneTemplate: CommandBuilder = (_plugin) => ({
   id: "longform-insert-single-scene",
-  name: "Insert single-scene frontmatter",
+  name: t("commandInsertSingleScene"),
   editorCheckCallback(checking, editor, view) {
     return callbackForFormat("single", checking, editor, view);
   },

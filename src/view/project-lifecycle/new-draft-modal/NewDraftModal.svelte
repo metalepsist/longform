@@ -3,6 +3,7 @@
   import { draftTitle } from "src/model/draft-utils";
   import { selectedDraft } from "src/model/stores";
   import type { Draft } from "src/model/types";
+  import { t } from "src/i18n";
 
   import { getContext, onMount } from "svelte";
 
@@ -39,10 +40,8 @@
 
   onMount(() => {
     new Setting(checkboxContainer)
-      .setName("Copy Scenes")
-      .setDesc(
-        "If on, all scenes in the current draft will be copied to the new one."
-      )
+      .setName(t("copyScenes"))
+      .setDesc(t("copyScenesDesc"))
       .addToggle((cb) => {
         cb.setValue(copyScenes);
         cb.onChange((value) => {
@@ -64,16 +63,14 @@
 
 <div>
   <p>
-    Create a new version of this project. Use the name/version field below to
-    give your draft an internal name that describes it relative to the larger
-    project.
+    {t("newDraftDesc")}
   </p>
   <div class="draft-title-container">
-    <label for="longform-new-draft-title">Draft Name/Version</label>
+    <label for="longform-new-draft-title">{t("newDraftName")}</label>
     <input
       id="longform-new-draft-title"
       type="text"
-      placeholder="Version 5_final"
+      placeholder={t("newDraftNamePlaceholder")}
       bind:value={title}
       on:keydown={(e) => {
         if (e.key === "Enter") {
@@ -86,14 +83,16 @@
   <div>
     {#if valid && $selectedDraft}
       <p>
-        You are creating a new draft{#if copyScenes}
-          <b>&nbsp;with copied scenes</b>{/if} from your current draft
-        <span class="source-path">{draftTitle($selectedDraft)}</span>
-        at
+        {t("newDraftSummary").lead}{#if copyScenes}
+          <b>&nbsp;{t("newDraftSummary").copied}</b>{/if}
+        {t("newDraftSummary").from}
+        <span class="source-path">{draftTitle($selectedDraft)}</span>{t(
+          "newDraftSummary"
+        ).at}
         <span class="target-path">{draftPath}</span>
       </p>
       <div class="draft-creation-container">
-        <button type="button" on:click={onCreateDraft}>Create</button>
+        <button type="button" on:click={onCreateDraft}>{t("create")}</button>
       </div>
     {/if}
   </div>

@@ -17,10 +17,12 @@ import {
 import { JumpModal } from "./helpers";
 import { draftTitle } from "src/model/draft-utils";
 import type { Draft } from "src/model/types";
+import { t } from "src/i18n";
+import { workflowErrorText, workflowNameText } from "src/i18n/workflows";
 
 export const compileCurrent: CommandBuilder = (plugin) => ({
   id: "longform-compile-current",
-  name: "Compile current project with current workflow",
+  name: t("commandCompileCurrent"),
   checkCallback: (checking: boolean) => {
     const draft = get(selectedDraft);
     const workflow = get(currentWorkflow);
@@ -36,13 +38,13 @@ export const compileCurrent: CommandBuilder = (plugin) => ({
       draft.format === "scenes"
     );
     if (validation.error !== WorkflowError.Valid) {
-      new Notice(validation.error);
+      new Notice(workflowErrorText(validation.error));
       return;
     }
 
     function onCompileStatusChange(status: CompileStatus) {
       if (status.kind == "CompileStatusSuccess") {
-        new Notice("Compile complete.");
+        new Notice(t("compileCompleteNotice"));
       }
     }
 
@@ -58,7 +60,7 @@ export const compileCurrent: CommandBuilder = (plugin) => ({
 
 export const compileSelection: CommandBuilder = (plugin) => ({
   id: "longform-compile-selection",
-  name: "Compile project…",
+  name: t("commandCompileSelection"),
   checkCallback: (checking: boolean) => {
     const allProjects = get(projects);
     const projectTitles = Object.keys(allProjects);
@@ -75,15 +77,15 @@ export const compileSelection: CommandBuilder = (plugin) => ({
       [
         {
           command: "↑↓",
-          purpose: "to navigate",
+          purpose: t("hintNavigate"),
         },
         {
           command: "↵",
-          purpose: "to choose draft",
+          purpose: t("hintChooseDraft"),
         },
         {
           command: "esc",
-          purpose: "to dismiss",
+          purpose: t("hintDismiss"),
         },
       ],
       (k) => {
@@ -103,15 +105,15 @@ export const compileSelection: CommandBuilder = (plugin) => ({
           [
             {
               command: "↑↓",
-              purpose: "to navigate",
+              purpose: t("hintNavigate"),
             },
             {
               command: "↵",
-              purpose: "to choose workflow",
+              purpose: t("hintChooseWorkflow"),
             },
             {
               command: "esc",
-              purpose: "to dismiss",
+              purpose: t("hintDismiss"),
             },
           ],
           (draft: Draft) => {
@@ -119,8 +121,8 @@ export const compileSelection: CommandBuilder = (plugin) => ({
 
             const allWorkflows = get(workflows);
             const opts = new Map();
-            Object.keys(allWorkflows).forEach((k) => {
-              opts.set(k, allWorkflows[k]);
+            Object.keys(allWorkflows).forEach((k, _i, names) => {
+              opts.set(workflowNameText(k, names), allWorkflows[k]);
             });
 
             new JumpModal(
@@ -129,15 +131,15 @@ export const compileSelection: CommandBuilder = (plugin) => ({
               [
                 {
                   command: "↑↓",
-                  purpose: "to navigate",
+                  purpose: t("hintNavigate"),
                 },
                 {
                   command: "↵",
-                  purpose: "to compile",
+                  purpose: t("hintCompile"),
                 },
                 {
                   command: "esc",
-                  purpose: "to dismiss",
+                  purpose: t("hintDismiss"),
                 },
               ],
               (workflow) => {
@@ -147,13 +149,13 @@ export const compileSelection: CommandBuilder = (plugin) => ({
                   draft.format === "scenes"
                 );
                 if (validation.error !== WorkflowError.Valid) {
-                  new Notice(validation.error);
+                  new Notice(workflowErrorText(validation.error));
                   return;
                 }
 
                 function onCompileStatusChange(status: CompileStatus) {
                   if (status.kind == "CompileStatusSuccess") {
-                    new Notice("Compile complete.");
+                    new Notice(t("compileCompleteNotice"));
                   }
                 }
 
