@@ -1,5 +1,6 @@
 <script lang="ts">
   import { type ExplorerTab, selectedTab } from "src/view/stores";
+  import { t } from "src/i18n";
 
   export let tab: ExplorerTab;
 </script>
@@ -64,7 +65,7 @@
       /></svg
     >
   {/if}
-  {tab}
+  {t("tabLabels")[tab]}
 </button>
 
 <style>

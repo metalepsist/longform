@@ -18,6 +18,87 @@ const translations = {
     sortDraftsNameAsc: "Name, A to Z",
     sortDraftsNameDesc: "Name, Z to A",
 
+    // Explorer tabs
+    tabLabels: { Scenes: "Scenes", Project: "Project", Compile: "Compile" },
+    noProjectsHint:
+      "To begin, find or create a folder somewhere in your vault in which you would like to create your novel. Right-click it and select",
+
+    // Project tab
+    projectTitle: "Title",
+    sceneFolder: "Scene Folder",
+    sceneFolderWarning:
+      "Changing scene folder does not move scenes. If you’re moving scenes to a new folder, move them in your vault first, then change this setting.",
+    sceneTemplate: "Scene Template",
+    sceneTemplateHint:
+      "This file will be used as a template when creating new scenes via the New Scene… field. If you use a templating plugin (Templater or the core plugin) it will be used to process this template.",
+    sceneCountLabel: "Scene:",
+    sceneCountTooltip: "Count in this scene of this project.",
+    draftCountLabel: "Draft:",
+    draftCountTooltip: "Count in just this draft of this project.",
+    projectCountLabel: "Project:",
+    projectCountTooltip: "Count across all drafts of this project.",
+    wordSingular: "word",
+    wordPlural: "words",
+    renameDraft: "Rename",
+
+    // Compile tab: step kinds
+    stepKindScene: "Scene",
+    stepKindJoin: "Join",
+    stepKindManuscript: "Manuscript",
+    stepKindSceneDesc:
+      "Runs on every scene in your manuscript and outputs the resulting scenes.",
+    stepKindJoinDesc:
+      "Accepts all scenes as input and outputs a single manuscript.",
+    stepKindManuscriptDesc: "Runs once on your compiled manuscript.",
+
+    // Compile tab: workflows
+    newWorkflowPlaceholder: "New Workflow…",
+    renameWorkflowPlaceholder: "My Cool Workflow",
+    noWorkflowsHint: "Create a new workflow to begin →",
+    workflowActions: "Workflow Actions",
+    workflowDescriptionPlaceholder:
+      "Click here to leave a description of your workflow…",
+    addWorkflow: "Add new workflow",
+    renameWorkflow: (name: string) => `Rename "${name}"`,
+    deleteWorkflow: (name: string) => `Delete "${name}"`,
+    deleteWorkflowTitle: (name: string) => `Delete ${name}?`,
+    deleteWorkflowWarning:
+      "Really delete this workflow? This can’t be undone.",
+    deleteWorkflowConfirm: "Delete",
+    cancel: "Cancel",
+
+    // Compile tab: steps
+    addStep: "+ Add Step",
+    invalidStep: "Invalid Step",
+    invalidStepDesc:
+      "This workflow contains a step that could not be loaded. Please delete the step to be able to run this workflow. If you’re on mobile, this may be a user script step that did not load.",
+
+    // Compile tab: help list. Scene, Join and Manuscript follow the bold step kind.
+    compileHelpOrder: "Compile workflows run their steps in order.",
+    compileHelpScene: "workflows run once per scene.",
+    compileHelpJoin:
+      "workflows run once and combine the rest of your scene steps into a single manuscript.",
+    compileHelpManuscript: "steps run once on the joined manuscript.",
+    compileHelpDrag: "Drag to rearrange.",
+    compileHelpDocs: "Documentation here.",
+
+    // Compile tab: running
+    compileButton: "Compile",
+    compileWillRun: (count: number) => `Will run ${count} steps.`,
+    compileProgress: (step: number, total: number, kind: string) =>
+      `Step ${step}/${total} (${kind})`,
+    compileError: (error: string) =>
+      `${error}. See dev console for more details.`,
+    compileSuccess: "Compiled manuscript.",
+    compileCompleteNotice: "Compile complete.",
+
+    // Add Compile Step dialog
+    addStepModalTitle: "Add Compile Step to Workflow",
+    addStepModalDesc:
+      "Choose a step from the following options to add to your current compile workflow.",
+    builtInSteps: "Built-in Steps",
+    userScriptSteps: "User Script Steps",
+
     // Composition
     newSceneTemplate: "New scene template",
     newSceneTemplatePlaceholder: "templates/Scene.md",
@@ -123,6 +204,83 @@ const translations = {
     sortDrafts: "초안 정렬",
     sortDraftsNameAsc: "이름 오름차순",
     sortDraftsNameDesc: "이름 내림차순",
+
+    // Explorer tabs
+    tabLabels: { Scenes: "씬", Project: "프로젝트", Compile: "컴파일" },
+    noProjectsHint:
+      "시작하려면 소설을 쓸 폴더를 볼트에서 찾거나 새로 만드세요. 그런 다음 폴더를 우클릭하고 이 메뉴를 선택하세요:",
+
+    // Project tab
+    projectTitle: "제목",
+    sceneFolder: "씬 폴더",
+    sceneFolderWarning:
+      "씬 폴더를 바꿔도 씬은 이동하지 않습니다. 씬을 새 폴더로 옮기려면 먼저 볼트에서 씬을 옮긴 다음 이 설정을 바꾸세요.",
+    sceneTemplate: "씬 템플릿",
+    sceneTemplateHint:
+      "새 씬 추가 시 이 파일이 템플릿으로 사용됩니다. Templater 또는 기본 템플릿 플러그인을 사용 중이라면 해당 플러그인으로 처리됩니다.",
+    sceneCountLabel: "씬:",
+    sceneCountTooltip: "이 프로젝트의 현재 씬 카운트입니다.",
+    draftCountLabel: "초안:",
+    draftCountTooltip: "이 프로젝트의 현재 초안만 센 카운트입니다.",
+    projectCountLabel: "프로젝트:",
+    projectCountTooltip: "이 프로젝트의 모든 초안을 합한 카운트입니다.",
+    wordSingular: "단어",
+    wordPlural: "단어",
+    renameDraft: "이름 변경",
+
+    // Compile tab: step kinds
+    stepKindScene: "씬",
+    stepKindJoin: "결합",
+    stepKindManuscript: "원고",
+    stepKindSceneDesc: "원고의 모든 씬에서 실행되며, 처리한 씬을 출력합니다.",
+    stepKindJoinDesc: "모든 씬을 입력으로 받아 하나의 원고로 출력합니다.",
+    stepKindManuscriptDesc: "컴파일한 원고에서 한 번 실행됩니다.",
+
+    // Compile tab: workflows
+    newWorkflowPlaceholder: "새 워크플로…",
+    renameWorkflowPlaceholder: "나만의 워크플로",
+    noWorkflowsHint: "시작하려면 새 워크플로를 만드세요 →",
+    workflowActions: "워크플로 메뉴",
+    workflowDescriptionPlaceholder: "여기를 클릭해 워크플로 설명을 입력하세요…",
+    addWorkflow: "새 워크플로 추가",
+    renameWorkflow: (name: string) => `"${name}" 이름 변경`,
+    deleteWorkflow: (name: string) => `"${name}" 삭제`,
+    deleteWorkflowTitle: (name: string) => `"${name}" 삭제`,
+    deleteWorkflowWarning:
+      "이 워크플로를 정말 삭제할까요? 삭제하면 되돌릴 수 없습니다.",
+    deleteWorkflowConfirm: "삭제",
+    cancel: "취소",
+
+    // Compile tab: steps
+    addStep: "+ 스텝 추가",
+    invalidStep: "잘못된 스텝",
+    invalidStepDesc:
+      "이 워크플로에 불러올 수 없는 스텝이 있습니다. 워크플로를 실행하려면 이 스텝을 삭제하세요. 모바일에서는 사용자 스크립트 스텝을 불러오지 못한 것일 수 있습니다.",
+
+    // Compile tab: help list. Scene, Join and Manuscript follow the bold step kind.
+    compileHelpOrder: "컴파일 워크플로는 스텝을 순서대로 실행합니다.",
+    compileHelpScene: "스텝은 씬마다 한 번씩 실행됩니다.",
+    compileHelpJoin:
+      "스텝은 한 번 실행되며, 씬 스텝을 거친 씬을 모두 합쳐 하나의 원고로 만듭니다.",
+    compileHelpManuscript: "스텝은 결합한 원고에서 한 번 실행됩니다.",
+    compileHelpDrag: "드래그해서 순서를 바꿀 수 있습니다.",
+    compileHelpDocs: "문서 보기",
+
+    // Compile tab: running
+    compileButton: "컴파일",
+    compileWillRun: (count: number) => `스텝 ${count}개를 실행합니다.`,
+    compileProgress: (step: number, total: number, kind: string) =>
+      `스텝 ${step}/${total} (${kind})`,
+    compileError: (error: string) =>
+      `${error}. 자세한 내용은 개발자 콘솔을 확인하세요.`,
+    compileSuccess: "원고를 컴파일했습니다.",
+    compileCompleteNotice: "컴파일이 완료되었습니다.",
+
+    // Add Compile Step dialog
+    addStepModalTitle: "워크플로에 컴파일 스텝 추가",
+    addStepModalDesc: "현재 컴파일 워크플로에 추가할 스텝을 선택하세요.",
+    builtInSteps: "기본 제공 스텝",
+    userScriptSteps: "사용자 스크립트 스텝",
 
     // Composition
     newSceneTemplate: "새 씬 템플릿",

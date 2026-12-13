@@ -9,6 +9,7 @@
     PLACEHOLDER_MISSING_STEP,
   } from "src/compile/steps/abstract-compile-step";
   import { createEventDispatcher } from "svelte";
+  import { t } from "src/i18n";
 
   export let step: CompileStep;
   export let ordinal: number;
@@ -26,7 +27,7 @@
   {#if step.description.canonicalID === PLACEHOLDER_MISSING_STEP.description.canonicalID}
     <div class="longform-compile-step-title-outer">
       <div class="longform-compile-step-title-container">
-        <h4>Invalid Step</h4>
+        <h4>{t("invalidStep")}</h4>
       </div>
       <button class="longform-remove-step-button" on:click={removeStep}
         >X</button
@@ -34,9 +35,7 @@
     </div>
     <div class="longform-compile-step-error-container">
       <p class="longform-compile-step-error">
-        This workflow contains a step that could not be loaded. Please delete
-        the step to be able to run this workflow. If you’re on mobile, this may
-        be a user script step that did not load.
+        {t("invalidStepDesc")}
       </p>
     </div>
   {:else}

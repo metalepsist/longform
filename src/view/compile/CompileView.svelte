@@ -23,6 +23,12 @@
   import SortableList from "../sortable/SortableList.svelte";
   import AutoTextArea from "../components/AutoTextArea.svelte";
   import type { Draft } from "src/model/types";
+  import { t } from "src/i18n";
+  import {
+    workflowDescriptionText,
+    workflowErrorText,
+    workflowNameText,
+  } from "src/i18n/workflows";
 
   let workflowContextButton: HTMLElement;
   let workflowInputState: "hidden" | "new" | "rename" = "hidden";
@@ -90,9 +96,11 @@
       workflowInputState = "rename";
     } else if (type == "delete") {
       showConfirmModal(
-        `Delete ${currentWorkflowName}?`,
-        "Really delete this workflow? This can’t be undone.",
-        "Delete",
+        t("deleteWorkflowTitle")(
+          workflowNameText(currentWorkflowName, allWorkflowNames)
+        ),
+        t("deleteWorkflowWarning"),
+        t("deleteWorkflowConfirm"),
         () => {
           isDeletingWorkflow = true;
 
@@ -172,7 +180,7 @@
       validation.error !== WorkflowError.Valid &&
       validation.stepPosition === index
     ) {
-      return validation.error;
+      return workflowErrorText(validation.error);
     }
     return null;
   }
@@ -206,24 +214,26 @@
 
   // COMPILATION
 
-  $: defaultCompileStatus = `Will run ${
+  $: defaultCompileStatus = t("compileWillRun")(
     $currentWorkflow ? $currentWorkflow.steps.length : 0
-  } steps.`;
+  );
 
   function onCompileStatusChange(status: CompileStatus) {
     if (status.kind == "CompileStatusError") {
-      compileStatus.innerText = `${status.error}. See dev console for more details.`;
+      compileStatus.innerText = t("compileError")(status.error);
       compileStatus.classList.add("compile-status-error");
       restoreDefaultStatusAfter(10000);
     } else if (status.kind == "CompileStatusStep") {
-      compileStatus.innerText = `Step ${status.stepIndex + 1}/${
-        status.totalSteps
-      } (${formatStepKind(status.stepKind)})`;
+      compileStatus.innerText = t("compileProgress")(
+        status.stepIndex + 1,
+        status.totalSteps,
+        formatStepKind(status.stepKind)
+      );
     } else if (status.kind == "CompileStatusSuccess") {
-      compileStatus.innerText = "Compiled manuscript.";
+      compileStatus.innerText = t("compileSuccess");
       compileStatus.classList.add("compile-status-success");
       restoreDefaultStatusAfter();
-      new Notice("Compile complete.");
+      new Notice(t("compileCompleteNotice"));
     } else {
       compileStatus.innerText = "default??";
     }
@@ -261,8 +271,8 @@
           <input
             type="text"
             placeholder={workflowInputState == "new"
-              ? "New Workflow…"
-              : "My Cool Workflow"}
+              ? t("newWorkflowPlaceholder")
+              : t("renameWorkflowPlaceholder")}
             bind:value={workflowInputValue}
             bind:this={workflowInput}
             on:keydown={(e) => {
@@ -278,7 +288,7 @@
           />
         {:else}
           {#if allWorkflowNames.length == 0}
-            <span class="longform-hint">Create a new workflow to begin →</span>
+            <span class="longform-hint">{t("noWorkflowsHint")}</span>
           {:else}
             <div class="select">
               <select
@@ -287,21 +297,23 @@
                 on:change={selectedWorkflow}
               >
                 {#each allWorkflowNames as workflowOption}
-                  <option value={workflowOption}>{workflowOption}</option>
+                  <option value={workflowOption}
+                    >{workflowNameText(workflowOption, allWorkflowNames)}</option
+                  >
                 {/each}
               </select>
             </div>
           {/if}
           <button
             class="options-button"
-            title="Workflow Actions"
+            title={t("workflowActions")}
             bind:this={workflowContextButton}
             on:click={() => {
               const rect = workflowContextButton.getBoundingClientRect();
               showCompileActionsMenu(
                 rect.x,
                 rect.y,
-                currentWorkflowName,
+                workflowNameText(currentWorkflowName, allWorkflowNames),
                 workflowAction
               );
             }}>▼</button
@@ -310,10 +322,15 @@
       </div>
       {#if $workflows[currentWorkflowName]}
         <AutoTextArea
-          placeholder="Click here to leave a description of your workflow…"
+          placeholder={t("workflowDescriptionPlaceholder")}
           minRows={2}
           maxRows={5}
-          bind:value={$workflows[currentWorkflowName].description}
+          value={workflowDescriptionText(
+            $workflows[currentWorkflowName].description
+          )}
+          on:input={(e) => {
+            $workflows[currentWorkflowName].description = e.target.value;
+          }}
         />
       {/if}
     </div>
@@ -343,26 +360,26 @@
       </SortableList>
       <div class="add-step-container">
         {#if Object.keys($workflows).length > 0}
-          <button on:click={addStep}>+ Add Step</button>
+          <button on:click={addStep}>{t("addStep")}</button>
         {/if}
       </div>
     {/if}
 
     <ul class="longform-compile-instructions">
       <li>
-        Compile workflows run their steps in order.
+        {t("compileHelpOrder")}
       </li>
       <li>
-        <strong>Scene</strong> workflows run once per scene.
+        <strong>{t("stepKindScene")}</strong> {t("compileHelpScene")}
       </li>
       <li>
-        <strong>Join</strong> workflows run once and combine the rest of your scene steps into a single manuscript.
+        <strong>{t("stepKindJoin")}</strong> {t("compileHelpJoin")}
       </li>
       <li>
-        <strong>Manuscript</strong> steps run once on the joined manuscript.
+        <strong>{t("stepKindManuscript")}</strong> {t("compileHelpManuscript")}
       </li>
       <li>
-        Drag to rearrange. <a href="https://github.com/kevboh/longform/blob/main/docs/COMPILE.md">Documentation here.</a
+        {t("compileHelpDrag")} <a href="https://github.com/kevboh/longform/blob/main/docs/COMPILE.md">{t("compileHelpDocs")}</a
       >
       </li>
     </ul>
@@ -373,12 +390,12 @@
           class="compile-button"
           on:click={doCompile}
           disabled={validation.error !== WorkflowError.Valid}
-          aria-label={validation.error}>Compile</button
+          aria-label={workflowErrorText(validation.error)}>{t("compileButton")}</button
         >
         <span class="compile-status" bind:this={compileStatus}
           >{validation.error === WorkflowError.Valid
             ? defaultCompileStatus
-            : validation.error}</span
+            : workflowErrorText(validation.error)}</span
         >
       {/if}
     </div>

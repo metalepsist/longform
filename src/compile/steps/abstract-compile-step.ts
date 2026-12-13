@@ -1,5 +1,6 @@
 import type { App, CachedMetadata } from "obsidian";
 import type { Draft } from "src/model/types";
+import { t } from "src/i18n";
 
 export enum CompileStepKind {
   /** Takes an array of scene files, processes them in some way, and outputs an array of scene files. */
@@ -13,22 +14,22 @@ export enum CompileStepKind {
 export function formatStepKind(k: CompileStepKind): string {
   switch (k) {
     case CompileStepKind.Scene:
-      return "Scene";
+      return t("stepKindScene");
     case CompileStepKind.Join:
-      return "Join";
+      return t("stepKindJoin");
     case CompileStepKind.Manuscript:
-      return "Manuscript";
+      return t("stepKindManuscript");
   }
 }
 
 export function explainStepKind(k: CompileStepKind): string {
   switch (k) {
     case CompileStepKind.Scene:
-      return "Runs on every scene in your manuscript and outputs the resulting scenes.";
+      return t("stepKindSceneDesc");
     case CompileStepKind.Join:
-      return "Accepts all scenes as input and outputs a single manuscript.";
+      return t("stepKindJoinDesc");
     case CompileStepKind.Manuscript:
-      return "Runs once on your compiled manuscript.";
+      return t("stepKindManuscriptDesc");
   }
 }
 

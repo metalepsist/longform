@@ -6,6 +6,7 @@
     userScriptSteps,
   } from "src/model/stores";
   import { getContext } from "svelte";
+  import { t } from "src/i18n";
 
   import { BUILTIN_STEPS } from "../../../compile/steps";
   import type {
@@ -36,11 +37,10 @@
 
 <div class="longform-add-step-modal-contents">
   <p>
-    Choose a step from the following options to add to your current compile
-    workflow.
+    {t("addStepModalDesc")}
   </p>
 
-  <h2>Built-in Steps</h2>
+  <h2>{t("builtInSteps")}</h2>
   <div class="longform-steps-grid">
     {#each BUILTIN_STEPS as step}
       <div class="longform-compile-step" on:click={() => onStepClick(step)}>
@@ -57,7 +57,7 @@
     {/each}
   </div>
   {#if $userScriptSteps}
-    <h2>User Script Steps</h2>
+    <h2>{t("userScriptSteps")}</h2>
     <div class="longform-steps-grid">
       {#each $userScriptSteps as step}
         <div class="longform-compile-step" on:click={() => onStepClick(step)}>

@@ -179,7 +179,7 @@
     if (countUnit !== "words") {
       return `${count.toLocaleString()}자`;
     }
-    return pluralize(count, "word");
+    return pluralize(count, t("wordSingular"), t("wordPlural"));
   }
 
   const showNewDraftModal: () => void = getContext("showNewDraftModal");
@@ -209,7 +209,7 @@
       </div>
       {#if showMetdata}
         <div>
-          <label for="longform-project-title">Title</label>
+          <label for="longform-project-title">{t("projectTitle")}</label>
           <input
             id="longform-project-title"
             type="text"
@@ -217,7 +217,7 @@
             on:change={titleChanged}
           />
           {#if $selectedDraft.format === "scenes"}
-            <label for="longform-project-scene-folder">Scene Folder</label>
+            <label for="longform-project-scene-folder">{t("sceneFolder")}</label>
             <input
               id="longform-project-scene-folder"
               type="text"
@@ -226,11 +226,9 @@
               on:blur={sceneFolderChanged}
             />
             <p class="longform-project-warning">
-              Changing scene folder does not move scenes. If you’re moving
-              scenes to a new folder, move them in your vault first, then
-              change this setting.
+              {t("sceneFolderWarning")}
             </p>
-            <label for="longform-project-scene-template">Scene Template</label
+            <label for="longform-project-scene-template">{t("sceneTemplate")}</label
             >
             <input
               id="longform-project-scene-template"
@@ -240,10 +238,7 @@
               on:blur={sceneTemplateChanged}
             />
             <p class="longform-project-warning">
-              This file will be used as a template when creating new scenes
-              via the New Scene… field. If you use a templating plugin
-              (Templater or the core plugin) it will be used to process this
-              template.
+              {t("sceneTemplateHint")}
             </p>
           {/if}
         </div>
@@ -277,19 +272,19 @@
           </div>
         {/if}
         {#if sceneCount}
-          <p title="Count in this scene of this project.">
-            <strong>Scene:</strong>
+          <p title={t("sceneCountTooltip")}>
+            <strong>{t("sceneCountLabel")}</strong>
             {formatCount(sceneCount)}
           </p>
         {/if}
         {#if draftCount}
-          <p title="Count in just this draft of this project.">
-            <strong>Draft:</strong>
+          <p title={t("draftCountTooltip")}>
+            <strong>{t("draftCountLabel")}</strong>
             {formatCount(draftCount)}
           </p>
         {/if}
-        <p title="Count across all drafts of this project.">
-          <strong>Project:</strong>
+        <p title={t("projectCountTooltip")}>
+          <strong>{t("projectCountLabel")}</strong>
           {formatCount(projectCount)}
         </p>
       </div>

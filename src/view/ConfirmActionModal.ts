@@ -1,5 +1,6 @@
 import { App, Modal, ButtonComponent } from "obsidian";
 import type LongformPlugin from "src/main";
+import { t } from "src/i18n";
 
 export default class ConfirmActionModal extends Modal {
   plugin: LongformPlugin;
@@ -16,7 +17,7 @@ export default class ConfirmActionModal extends Modal {
     explanation: string,
     yesText: string,
     yesAction: () => void,
-    noText = "Cancel",
+    noText: string = t("cancel"),
     noAction: () => void = () => this.close()
   ) {
     super(app);

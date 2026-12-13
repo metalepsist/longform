@@ -10,6 +10,7 @@
   import { draftTitle } from "src/model/draft-utils";
   import { latestDraft } from "src/model/draft-sort";
   import { Keymap, type PaneType } from "obsidian";
+  import { t } from "src/i18n";
 
   const openFileAtPath: (path: string, paneType: PaneType | boolean) => void =
     getContext("onSceneClick");
@@ -91,8 +92,7 @@
     {/if}
   {:else}
     <p>
-      To begin, find or create a folder somewhere in your vault in which you
-      would like to create your novel. Right-click it and select
+      {t("noProjectsHint")}
       <code>Create Longform Project.</code>
     </p>
   {/if}

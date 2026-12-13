@@ -250,7 +250,7 @@ export class ExplorerPane extends ItemView {
     context.set("showDraftMenu", (x: number, y: number, action: () => void) => {
       const menu = new Menu();
       menu.addItem((item) => {
-        item.setTitle("Rename");
+        item.setTitle(t("renameDraft"));
         item.setIcon("pencil");
         item.onClick(action);
       });
@@ -302,18 +302,18 @@ export class ExplorerPane extends ItemView {
       ) => {
         const menu = new Menu();
         menu.addItem((item) => {
-          item.setTitle("Add new workflow");
+          item.setTitle(t("addWorkflow"));
           item.setIcon("plus-with-circle");
           item.onClick(() => action("new"));
         });
         if (currentWorkflowName) {
           menu.addItem((item) => {
-            item.setTitle(`Rename "${currentWorkflowName}"`);
+            item.setTitle(t("renameWorkflow")(currentWorkflowName));
             item.setIcon("pencil");
             item.onClick(() => action("rename"));
           });
           menu.addItem((item) => {
-            item.setTitle(`Delete "${currentWorkflowName}"`);
+            item.setTitle(t("deleteWorkflow")(currentWorkflowName));
             item.setIcon("trash");
             item.onClick(() => action("delete"));
           });

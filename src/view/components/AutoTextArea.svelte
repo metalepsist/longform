@@ -19,7 +19,7 @@
     style="min-height: {minHeight}; max-height: {maxHeight}">{value +
       "\n"}</pre>
 
-  <textarea bind:value {...props} />
+  <textarea bind:value on:input {...props} />
 </div>
 
 <style>
