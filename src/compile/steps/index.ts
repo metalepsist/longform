@@ -7,6 +7,7 @@ import { RemoveTasksStep } from "./remove-tasks";
 import { StripFrontmatterStep } from "./strip-frontmatter";
 import { WriteToNoteStep } from "./write-to-note";
 import { AddFrontmatterStep } from "./add-frontmatter";
+import { localizeStep } from "./localize-step";
 
 export const BUILTIN_STEPS = [
   AddFrontmatterStep,
@@ -18,4 +19,4 @@ export const BUILTIN_STEPS = [
   RemoveTasksStep,
   StripFrontmatterStep,
   WriteToNoteStep,
-];
+].map(localizeStep);

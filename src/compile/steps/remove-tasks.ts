@@ -5,7 +5,6 @@ import type {
   CompileSceneInput,
 } from "..";
 import { CompileStepKind, makeBuiltinStep } from "./abstract-compile-step";
-import { t } from "src/i18n";
 
 export function removeTasksFromContent(contents: string): string {
   const lines = contents.split("\n");
@@ -78,12 +77,4 @@ export const RemoveTasksStep = makeBuiltinStep({
       };
     }
   },
-});
-
-// Resolve display text on each read, so it follows Obsidian's locale rather than
-// the locale at module load. Defined here because makeBuiltinStep's spread would
-// flatten getters to plain values. Workflows store only the step's ID.
-Object.defineProperties(RemoveTasksStep.description, {
-  name: { get: () => t("removeTasksStepName"), enumerable: true },
-  description: { get: () => t("removeTasksStepDesc"), enumerable: true },
 });
