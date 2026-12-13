@@ -34,6 +34,18 @@ const getPlugins = (...plugins) =>
 const BASE_CONFIG = {
   input: "src/main.ts",
   external: ["obsidian"],
+  onwarn(warning, warn) {
+    // tsconfig's preserveValueImports keeps imports that are only used as types
+    // (App, Vault, ...), so rollup calls them unused. "obsidian" is external and
+    // has no effect on the bundle either way.
+    if (
+      warning.code === "UNUSED_EXTERNAL_IMPORT" &&
+      warning.source === "obsidian"
+    ) {
+      return;
+    }
+    warn(warning);
+  },
 };
 
 const DEV_PLUGIN_CONFIG = {
