@@ -38,6 +38,13 @@ describe("Naming a workflow", () => {
     expect(withWorkflowNamed(workflows, "B", null)).toBeNull();
     expect(workflows).toEqual(stored());
   });
+
+  it("creates nothing when the workflow to rename is missing", () => {
+    const workflows = stored();
+    expect(withWorkflowNamed(workflows, "C", "Gone")).toBe(workflows);
+    expect(withWorkflowNamed(workflows, "B", "Gone")).toBe(workflows);
+    expect(workflows).toEqual(stored());
+  });
 });
 
 const draft = (vaultPath: string, workflow: string | null): Draft => ({

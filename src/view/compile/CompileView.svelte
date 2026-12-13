@@ -137,14 +137,16 @@
       new Notice(t("workflowNameTaken")(workflowInputValue));
       return;
     }
-    // Workflows first, so that no draft is saved with a name that does not exist yet.
-    $workflows = named;
-    $drafts = withWorkflowLinked(
-      $drafts,
-      currentDraftIndex,
-      workflowInputValue,
-      renaming
-    );
+    if (named !== $workflows) {
+      // Workflows first, so that no draft is saved with a name that does not exist yet.
+      $workflows = named;
+      $drafts = withWorkflowLinked(
+        $drafts,
+        currentDraftIndex,
+        workflowInputValue,
+        renaming
+      );
+    }
     workflowInputValue = "";
     workflowInputState = "hidden";
   }
@@ -323,7 +325,10 @@
               showCompileActionsMenu(
                 rect.x,
                 rect.y,
-                workflowNameText(currentWorkflowName, allWorkflowNames),
+                // Without a name, the menu only offers to add a workflow.
+                $workflows[currentWorkflowName]
+                  ? workflowNameText(currentWorkflowName, allWorkflowNames)
+                  : null,
                 workflowAction
               );
             }}><Icon iconName="more-vertical" /></button

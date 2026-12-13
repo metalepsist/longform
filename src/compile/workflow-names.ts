@@ -4,16 +4,18 @@ import type { Draft } from "src/model/types";
 /**
  * Add an empty workflow called `name`, or rename the workflow `renaming` to it.
  * @returns The resulting workflows, or `null` if another workflow has that name.
+ * Returns `workflows` itself if the name is unchanged or there is no workflow to rename.
  */
 export function withWorkflowNamed(
   workflows: Record<string, Workflow>,
   name: string,
   renaming: string | null
 ): Record<string, Workflow> | null {
-  if (name === renaming) {
+  const names = Object.keys(workflows);
+  if (name === renaming || (renaming !== null && !names.includes(renaming))) {
     return workflows;
   }
-  if (Object.keys(workflows).includes(name)) {
+  if (names.includes(name)) {
     return null;
   }
   if (renaming === null) {

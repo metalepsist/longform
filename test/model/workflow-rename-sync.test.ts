@@ -70,7 +70,7 @@ describe("Renaming a workflow that several drafts use", () => {
 
   const name = (value: string, renaming: string | null) => {
     const named = withWorkflowNamed(get(workflows), value, renaming);
-    if (!named) return;
+    if (!named || named === get(workflows)) return;
     workflows.set(named);
     drafts.set(
       withWorkflowLinked(
@@ -190,5 +190,16 @@ describe("Renaming a workflow that several drafts use", () => {
     expect(writes).toEqual([]);
     expect(frontmatters()).toEqual(contents());
     expect(Object.keys(get(workflows))).toEqual(["A", "B"]);
+  });
+
+  it("writes nothing when the workflow to rename is missing", async () => {
+    const { B } = get(workflows);
+    workflows.set({ B });
+    name("C", "A");
+    await settle();
+
+    expect(writes).toEqual([]);
+    expect(frontmatters()).toEqual(contents());
+    expect(get(workflows)).toEqual({ B });
   });
 });
