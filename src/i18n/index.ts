@@ -60,6 +60,8 @@ const translations = {
       "Click here to leave a description of your workflow…",
     addWorkflow: "Add new workflow",
     renameWorkflow: (name: string) => `Rename "${name}"`,
+    workflowNameTaken: (name: string) =>
+      `A workflow named "${name}" already exists. Enter a different name.`,
     deleteWorkflow: (name: string) => `Delete "${name}"`,
     deleteWorkflowTitle: (name: string) => `Delete ${name}?`,
     deleteWorkflowWarning:
@@ -244,6 +246,8 @@ const translations = {
     workflowDescriptionPlaceholder: "여기를 클릭해 워크플로 설명을 입력하세요…",
     addWorkflow: "새 워크플로 추가",
     renameWorkflow: (name: string) => `"${name}" 이름 변경`,
+    workflowNameTaken: (name: string) =>
+      `"${name}" 워크플로가 이미 있습니다. 다른 이름을 입력하세요.`,
     deleteWorkflow: (name: string) => `"${name}" 삭제`,
     deleteWorkflowTitle: (name: string) => `"${name}" 삭제`,
     deleteWorkflowWarning:

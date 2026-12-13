@@ -12,6 +12,7 @@
     type WorkflowValidationResult,
     calculateWorkflow,
   } from "src/compile";
+  import { withWorkflowNamed } from "src/compile/workflow-names";
   import { getContext } from "svelte";
   import {
     drafts,
@@ -125,18 +126,16 @@
       return;
     }
 
-    if (workflowInputState == "new") {
-      $workflows[workflowInputValue] = {
-        name: workflowInputValue,
-        description: "",
-        steps: [],
-      };
-    } else if (workflowInputState == "rename") {
-      const workflow = $workflows[currentWorkflowName];
-      workflow.name = workflowInputValue;
-      $workflows[workflowInputValue] = workflow;
-      $workflows = delete $workflows[currentWorkflowName] && $workflows;
+    const named = withWorkflowNamed(
+      $workflows,
+      workflowInputValue,
+      workflowInputState == "rename" ? currentWorkflowName : null
+    );
+    if (!named) {
+      new Notice(t("workflowNameTaken")(workflowInputValue));
+      return;
     }
+    $workflows = named;
     $drafts[currentDraftIndex].workflow = workflowInputValue;
     workflowInputValue = "";
     workflowInputState = "hidden";
