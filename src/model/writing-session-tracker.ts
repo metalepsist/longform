@@ -30,6 +30,7 @@ const WORD_COUNT_REGEX = (() => {
       .source;
   return new RegExp(
     [
+      "[" + spaceDelimitedChars + "]+(?:[-'\\u2019][" + spaceDelimitedChars + "]+)+",
       "(?:[0-9]+(?:(?:,|\\.)[0-9]+)*|[\\-" + spaceDelimitedChars + "])+",
       nonSpaceDelimitedWords,
     ].join("|"),
@@ -44,12 +45,10 @@ function cleanText(
 ): string {
   let cleaned = text;
 
+  // Order matters: inline dataview may contain comment delimiters, and
+  // stripping Markdown syntax first would break the `-->` of HTML comments.
   if (removeMarkdown) {
-    cleaned = cleaned
-      .replace(/`\$?=[^`]+`/g, "") // inline dataview
-      .replace(/^---\n.*?\n---\n/s, "") // YAML Header
-      .replace(/!?\[(.+)\]\(.+\)/g, "$1") // URLs & Image Captions
-      .replace(/\*|_|\[\[|\]\]|\||==|~~|---|#|> |`/g, ""); // Markdown Syntax
+    cleaned = cleaned.replace(/`\$?=[^`]+`/g, ""); // inline dataview
   }
 
   if (removeComments) {
@@ -58,14 +57,31 @@ function cleanText(
       .replace(/%%.*?%%/gs, ""); // Markdown comments
   }
 
+  if (removeMarkdown) {
+    cleaned = cleaned
+      .replace(/^---\n.*?\n---\n/s, "") // YAML Header
+      .replace(/!?\[(.+)\]\(.+\)/g, "$1") // URLs & Image Captions
+      .replace(/\*|_|\[\[|\]\]|\||==|~~|---|#|> |`/g, ""); // Markdown Syntax
+  }
+
   return cleaned;
 }
 
-function countContent(text: string, unit: CountUnit): number {
-  const cleaned = cleanText(text);
+export function countWords(
+  text: string,
+  removeMarkdown = true,
+  removeComments = true
+): number {
+  const cleaned = cleanText(text, removeMarkdown, removeComments);
+  return (cleaned.match(WORD_COUNT_REGEX) || []).length;
+}
+
+export function countContent(text: string, unit: CountUnit): number {
   if (unit === "words") {
-    return (cleaned.match(WORD_COUNT_REGEX) || []).length;
-  } else if (unit === "chars-no-spaces") {
+    return countWords(text);
+  }
+  const cleaned = cleanText(text);
+  if (unit === "chars-no-spaces") {
     return cleaned.replace(/\s/g, "").length;
   } else {
     return cleaned.trim().length;
