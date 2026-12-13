@@ -16,3 +16,6 @@ export class TFile extends TAbstractFile {
 }
 
 export class Vault {}
+
+export const normalizePath = (path: string): string =>
+  path.replace(/\/+/g, "/").replace(/^\/|\/$/g, "");

@@ -195,6 +195,8 @@ export class StoreVaultSync {
 
     console.log(message);
 
+    // Drafts are discovered twice on startup; subscribe once so each change is written once.
+    this.unsubscribeDraftsStore?.();
     this.unsubscribeDraftsStore = draftsStore.subscribe(
       this.draftsStoreChanged.bind(this)
     );
