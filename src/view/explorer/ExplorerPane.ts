@@ -25,6 +25,7 @@ import NewDraftModal from "src/view/project-lifecycle/new-draft-modal";
 import { UndoManager } from "../undo/undo-manager";
 import { ignoreScene } from "./scene-menu-items";
 import { appContext } from "../utils";
+import { t } from "src/i18n";
 
 export const VIEW_TYPE_LONGFORM_EXPLORER = "VIEW_TYPE_LONGFORM_EXPLORER";
 
@@ -258,8 +259,8 @@ export class ExplorerPane extends ItemView {
     context.set("showDraftSortMenu", (x: number, y: number) => {
       const menu = new Menu();
       const choices = [
-        { value: "asc" as const, label: "Name, A to Z" },
-        { value: "desc" as const, label: "Name, Z to A" },
+        { value: "asc" as const, label: t("sortDraftsNameAsc") },
+        { value: "desc" as const, label: t("sortDraftsNameDesc") },
       ];
       for (const choice of choices) {
         menu.addItem((item) =>

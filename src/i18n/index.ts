@@ -14,6 +14,9 @@ const translations = {
     wordCountSectionHeading: (unit: string) =>
       unit === "words" ? "Word Count" : "Count",
     draftsHeading: "Drafts",
+    sortDrafts: "Sort drafts",
+    sortDraftsNameAsc: "Name, A to Z",
+    sortDraftsNameDesc: "Name, Z to A",
 
     // Composition
     newSceneTemplate: "New scene template",
@@ -37,6 +40,9 @@ const translations = {
     stepsLoaded: (count: number) =>
       `Loaded ${count} step${count !== 1 ? "s" : ""}:`,
     noStepsLoaded: "No steps loaded.",
+    removeTasksStepName: "Remove Checkboxes",
+    removeTasksStepDesc:
+      "Removes Markdown checkboxes and task list items.",
 
     // Word Counts & Sessions
     countUnit: "Count unit",
@@ -117,6 +123,9 @@ const translations = {
     projectMetadataHeading: "메타데이터",
     wordCountSectionHeading: (_unit: string) => "카운트",
     draftsHeading: "초안",
+    sortDrafts: "초안 정렬",
+    sortDraftsNameAsc: "이름 오름차순",
+    sortDraftsNameDesc: "이름 내림차순",
 
     // Composition
     newSceneTemplate: "새 씬 템플릿",
@@ -139,6 +148,9 @@ const translations = {
       "사용자 스크립트 스텝은 이 폴더에서 자동으로 불러옵니다. 폴더 내 .js 파일 변경 사항은 잠시 후 Longform에 반영됩니다. 스크립트가 여기 또는 컴파일 탭에 나타나지 않으면 스크립트에 오류가 있을 수 있습니다—개발자 콘솔을 확인하세요.",
     stepsLoaded: (count: number) => `${count}개의 스텝을 불러왔습니다:`,
     noStepsLoaded: "불러온 스텝이 없습니다.",
+    removeTasksStepName: "체크박스 제거",
+    removeTasksStepDesc:
+      "마크다운 체크박스가 있는 할 일 항목을 내용까지 줄 전체 제거합니다.",
 
     // Word Counts & Sessions
     countUnit: "카운트 단위",

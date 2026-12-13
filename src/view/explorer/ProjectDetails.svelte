@@ -309,8 +309,8 @@
       <div class="drafts-actions">
         <button
           type="button"
-          title="Sort drafts"
-          aria-label="Sort drafts"
+          title={t("sortDrafts")}
+          aria-label={t("sortDrafts")}
           on:click={onSort}
         >
           <Icon
