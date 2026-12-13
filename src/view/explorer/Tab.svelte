@@ -89,6 +89,10 @@
     background-color: var(--background-modifier-hover);
   }
 
+  .tab-button svg {
+    background: none;
+  }
+
   .tab-button.selected {
     background-color: var(--tab-background-active);
     color: var(--tab-text-color-focused-active);

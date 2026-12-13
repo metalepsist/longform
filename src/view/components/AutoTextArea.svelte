@@ -32,9 +32,17 @@
     font-family: inherit;
     padding: var(--size-4-2);
     box-sizing: border-box;
-    border: none;
-    line-height: 1.2;
-    overflow: hidden;
+    border: var(--input-border-width) solid var(--background-modifier-border);
+    font-size: var(--font-ui-small);
+    line-height: var(--line-height-normal);
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    margin: 0;
+    visibility: hidden;
   }
 
   textarea {

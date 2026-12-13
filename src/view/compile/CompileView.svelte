@@ -22,6 +22,7 @@
   } from "src/model/stores";
   import CompileStepView from "./CompileStepView.svelte";
   import SortableList from "../sortable/SortableList.svelte";
+  import Icon from "../components/Icon.svelte";
   import AutoTextArea from "../components/AutoTextArea.svelte";
   import type { Draft } from "src/model/types";
   import { t } from "src/i18n";
@@ -200,6 +201,9 @@
     animation: 150,
     ghostClass: "step-ghost",
     dragClass: "step-drag",
+    // The remove button can be pressed but does not start a drag.
+    filter: ".longform-remove-step-button",
+    preventOnFilter: false,
   };
 
   // Called when sorting ends an the item order has been updated.
@@ -304,7 +308,7 @@
             </div>
           {/if}
           <button
-            class="options-button"
+            class="clickable-icon options-button"
             title={t("workflowActions")}
             bind:this={workflowContextButton}
             on:click={() => {
@@ -315,7 +319,7 @@
                 workflowNameText(currentWorkflowName, allWorkflowNames),
                 workflowAction
               );
-            }}>▼</button
+            }}><Icon iconName="more-vertical" /></button
           >
         {/if}
       </div>
@@ -402,6 +406,11 @@
 {/if}
 
 <style>
+  .longform-compile-container {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
   .longform-workflow-picker-container {
     padding: var(--size-4-2);
     background: var(--background-primary);
@@ -410,7 +419,8 @@
   }
 
   #longform-workflows {
-    color: var(--color-accent-2);
+    color: var(--text-accent);
+    text-overflow: ellipsis;
   }
 
   .longform-workflow-picker {
@@ -420,6 +430,10 @@
     align-items: center;
     flex-wrap: wrap;
     margin-bottom: var(--size-4-2);
+  }
+
+  .longform-workflow-picker > input {
+    width: 100%;
   }
 
   .longform-workflow-picker .longform-hint {
@@ -441,6 +455,8 @@
 
   .select {
     cursor: pointer;
+    flex: 1;
+    min-width: 0;
   }
 
   .select > select {
@@ -459,13 +475,7 @@
   }
 
   .options-button {
-    background-color: var(--background-secondary-alt);
-    color: var(--text-accent);
-  }
-
-  .options-button:hover {
-    background-color: var(--background-primary);
-    color: var(--text-accent-hover);
+    flex-shrink: 0;
   }
 
   .add-step-container {
@@ -489,6 +499,7 @@
     font-size: var(--font-smallest);
     padding: var(--size-4-4) var(--size-4-4) var(--size-4-1) var(--size-4-8);
     color: var(--text-muted);
+    line-height: var(--line-height-normal);
   }
   
     .longform-compile-instructions li {
@@ -496,7 +507,7 @@
     }
 
     .longform-compile-instructions strong {
-      color: var(--color-accent-2);
+      color: var(--text-accent);
     }
 
   .compile-button {
@@ -511,8 +522,8 @@
   }
 
   .compile-button:disabled {
-    background-color: var(--text-muted);
-    color: var(--text-faint);
+    background-color: var(--interactive-normal);
+    color: var(--text-muted);
   }
 
   .longform-compile-run-container {
@@ -520,11 +531,19 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    margin-top: var(--size-4-8);
+    gap: var(--size-4-3);
+    margin-top: var(--size-4-4);
+    padding-bottom: var(--size-4-2);
+  }
+
+  .longform-compile-run-container .compile-button {
+    flex-shrink: 0;
   }
 
   .longform-compile-run-container .compile-status {
     color: var(--text-muted);
+    font-size: var(--font-ui-smaller);
+    line-height: var(--line-height-normal);
   }
 
   :global(.compile-status-error) {

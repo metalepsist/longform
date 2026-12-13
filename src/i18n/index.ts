@@ -15,6 +15,7 @@ const translations = {
       unit === "words" ? "Word Count" : "Count",
     draftsHeading: "Drafts",
     sortDrafts: "Sort drafts",
+    newDraft: "New draft",
     sortDraftsNameAsc: "Name, A to Z",
     sortDraftsNameDesc: "Name, Z to A",
 
@@ -71,6 +72,7 @@ const translations = {
 
     // Compile tab: steps
     addStep: "+ Add Step",
+    removeStep: (name: string) => `Remove "${name}"`,
     invalidStep: "Invalid Step",
     invalidStepDesc:
       "This workflow contains a step that could not be loaded. Please delete the step to be able to run this workflow. If you’re on mobile, this may be a user script step that did not load.",
@@ -204,6 +206,7 @@ const translations = {
     wordCountSectionHeading: (_unit: string) => "카운트",
     draftsHeading: "초안",
     sortDrafts: "초안 정렬",
+    newDraft: "새 초안",
     sortDraftsNameAsc: "이름 오름차순",
     sortDraftsNameDesc: "이름 내림차순",
 
@@ -257,6 +260,7 @@ const translations = {
 
     // Compile tab: steps
     addStep: "+ 스텝 추가",
+    removeStep: (name: string) => `"${name}" 제거`,
     invalidStep: "잘못된 스텝",
     invalidStepDesc:
       "이 워크플로에 불러올 수 없는 스텝이 있습니다. 워크플로를 실행하려면 이 스텝을 삭제하세요. 모바일에서는 사용자 스크립트 스텝을 불러오지 못한 것일 수 있습니다.",

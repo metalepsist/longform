@@ -78,10 +78,20 @@
 </div>
 
 <style>
+  .longform-add-step-modal-contents {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: var(--font-ui-medium);
+    color: var(--text-muted);
+  }
+
   .longform-steps-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--size-4-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    gap: var(--size-4-3);
     grid-auto-rows: auto;
   }
 
@@ -90,28 +100,35 @@
     grid-column: auto;
     grid-row: auto;
     background-color: var(--background-secondary);
-    border: var(--size-2-1) solid var(--background-modifier-border);
-    border-radius: var(--size-4-4);
-    padding: var(--size-4-2);
+    border: var(--border-width) solid var(--background-modifier-border);
+    border-radius: var(--radius-m);
+    padding: var(--size-4-3);
   }
 
   .longform-compile-step:hover {
-    border: var(--size-2-1) solid var(--text-accent);
-    background-color: var(--background-modifier-form-field);
+    border-color: var(--text-accent);
   }
 
   .longform-compile-step h3 {
-    padding: var(--size-4-2) 0;
-    margin: 0;
+    padding: 0;
+    margin: 0 0 var(--size-4-2);
+    font-size: var(--font-ui-medium);
+  }
+
+  .longform-compile-step p {
+    margin: var(--size-4-2) 0 0;
+    font-size: var(--font-ui-small);
+    line-height: var(--line-height-normal);
+    color: var(--text-muted);
   }
 
   .longform-compile-step .longform-step-kind-pill {
-    background-color: var(--text-accent);
-    color: var(--text-on-accent);
+    background-color: var(--tag-background);
+    color: var(--text-normal);
     border-radius: var(--radius-l);
     font-size: var(--font-smallest);
     font-weight: bold;
-    padding: var(--size-4-1);
+    padding: var(--size-4-1) var(--size-4-2);
     margin-right: var(--size-4-1);
     height: var(--size-4-5);
   }

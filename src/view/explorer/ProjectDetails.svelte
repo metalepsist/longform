@@ -245,12 +245,7 @@
       {/if}
     </div>
   {/if}
-  <div
-    class="longform-project-section word-counts"
-    style={`--progress-text-color:${
-      goalPercentage >= 43 ? "var(--text-on-accent)" : "var(--text-accent)"
-    }`}
-  >
+  <div class="longform-project-section word-counts">
     <div
       class="longform-project-details-section-header"
       on:click={() => {
@@ -304,6 +299,7 @@
       <div class="drafts-actions">
         <button
           type="button"
+          class="clickable-icon"
           title={t("sortDrafts")}
           aria-label={t("sortDrafts")}
           on:click={onSort}
@@ -312,7 +308,13 @@
             iconName={"lucide-sort-asc"}
           />
         </button>
-        <button type="button" on:click={onNewDraft}>
+        <button
+          type="button"
+          class="clickable-icon"
+          title={t("newDraft")}
+          aria-label={t("newDraft")}
+          on:click={onNewDraft}
+        >
           <Icon iconName="plus-with-circle" />
         </button>
       </div>
@@ -328,6 +330,8 @@
     margin-top: var(--size-4-4);
     padding-bottom: var(--size-4-2);
     padding-left: var(--size-4-8);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   .longform-project-section + .longform-project-section {
@@ -365,21 +369,25 @@
     display: block;
     font-size: var(--font-ui-smaller);
     color: var(--text-muted);
-    margin-top: var(--size-4-4);
+    margin: var(--size-4-4) 0 var(--size-4-1);
     line-height: var(--line-height-tight);
   }
 
   p.longform-project-warning {
-    color: var(--text-faint);
+    color: var(--text-muted);
     font-size: var(--font-smallest);
-    margin: var(--size-2-1) 0 0 var(--size-2-1);
-    line-height: normal;
+    margin: var(--size-4-1) 0 0;
+    line-height: var(--line-height-normal);
   }
 
   .word-counts p {
     margin: var(--size-4-2) 0;
     font-size: var(--font-smallest);
     color: var(--text-muted);
+  }
+
+  .word-counts p:last-child {
+    margin-bottom: 0;
   }
 
   .word-counts p strong {
@@ -390,7 +398,7 @@
   .progress {
     height: var(--size-4-6);
     width: 100%;
-    background-color: var(--background-secondary-alt);
+    background-color: var(--background-modifier-border);
     border-radius: var(--radius-s);
     position: relative;
     overflow: hidden;
@@ -400,7 +408,7 @@
   .progress:before {
     content: attr(data-label);
     font-size: var(--font-smallest);
-    color: var(--progress-text-color);
+    color: var(--text-normal);
     font-weight: bold;
     position: absolute;
     text-align: center;
@@ -416,7 +424,7 @@
 
   .progress .value {
     height: 100%;
-    background-color: var(--text-accent);
+    background-color: color-mix(in srgb, var(--text-accent) 40%, transparent);
   }
 
   .drafts-title-container {
@@ -439,8 +447,5 @@
 
   .drafts-title-container button {
     margin: 0;
-    padding: var(--size-4-2);
-    color: var(--interactive-accent);
-    background-color: inherit;
   }
 </style>

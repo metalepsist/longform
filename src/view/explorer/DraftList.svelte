@@ -112,13 +112,14 @@
     color: var(--text-muted);
     font-size: var(--font-small);
     line-height: var(--h3-line-height);
-    white-space: nowrap;
-    padding: var(--size-2-1) 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding: var(--size-4-1) var(--size-4-2);
   }
 
   .selected,
   .draft-container:hover {
-    background-color: var(--background-secondary-alt);
+    background-color: var(--nav-item-background-active);
     color: var(--text-normal);
   }
 

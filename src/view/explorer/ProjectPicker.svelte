@@ -77,7 +77,7 @@
       </div>
       {#if $selectedProjectHasMultipleDrafts}
         <div class="select" id="select-drafts">
-          <select name="drafts" bind:value={$selectedDraftVaultPath}>
+          <select name="drafts" class="dropdown" bind:value={$selectedDraftVaultPath}>
             {#each draftOptions as draftOption}
               <option value={draftOption.path}>{draftOption.title}</option>
             {/each}
@@ -107,7 +107,8 @@
     background-color: transparent;
     border: var(--input-border-width) solid var(--background-modifier-border);
     border-radius: var(--input-radius);
-    padding: var(--size-4-2) var(--size-4-3);
+    padding: var(--size-4-2) var(--size-4-8) var(--size-4-2) var(--size-4-3);
+    text-overflow: ellipsis;
     width: 100%;
     height: 100%;
     font-family: inherit;
@@ -129,9 +130,11 @@
   }
 
   .current-draft-path {
-    color: var(--text-faint);
+    color: var(--text-muted);
     font-size: var(--font-smallest);
-    padding: 0 0 var(--size-4-1) var(--size-4-3);
+    padding: var(--size-4-1) var(--size-4-3);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   .current-draft-path:hover {

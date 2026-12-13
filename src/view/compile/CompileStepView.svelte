@@ -9,6 +9,7 @@
     PLACEHOLDER_MISSING_STEP,
   } from "src/compile/steps/abstract-compile-step";
   import { createEventDispatcher } from "svelte";
+  import Icon from "../components/Icon.svelte";
   import { t } from "src/i18n";
 
   export let step: CompileStep;
@@ -29,8 +30,10 @@
       <div class="longform-compile-step-title-container">
         <h4>{t("invalidStep")}</h4>
       </div>
-      <button class="longform-remove-step-button" on:click={removeStep}
-        >X</button
+      <button
+        class="clickable-icon longform-remove-step-button"
+        aria-label={t("removeStep")(t("invalidStep"))}
+        on:click={removeStep}><Icon iconName="x" /></button
       >
     </div>
     <div class="longform-compile-step-error-container">
@@ -51,8 +54,10 @@
           </div>
         {/if}
       </div>
-      <button class="longform-remove-step-button" on:click={removeStep}
-        >X</button
+      <button
+        class="clickable-icon longform-remove-step-button"
+        aria-label={t("removeStep")(step.description.name)}
+        on:click={removeStep}><Icon iconName="x" /></button
       >
     </div>
     <p class="longform-compile-step-description">
@@ -106,7 +111,7 @@
 
 <style>
   .longform-compile-step {
-    background-color: var(--background-modifier-border);
+    background-color: var(--background-primary);
     border: 1px solid var(--background-modifier-border);
     border-radius: var(--radius-s);
     padding: 0;
@@ -118,6 +123,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
+    background-color: var(--background-modifier-border);
   }
 
   .longform-compile-step-title-container {
@@ -131,15 +137,15 @@
   .longform-compile-step-title-container h4 {
     display: inline-block;
     margin: var(--size-4-1) var(--size-4-2) var(--size-4-1) 0;
-    padding: 0;
+    padding: 0 0 0 var(--size-4-6);
   }
 
   .longform-compile-step-title-container .longform-step-kind-pill {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: color-mix(in srgb, var(--text-accent) 50%, var(--background-modifier-border) 50%);
-    color: var(--text-on-accent);
+    background-color: var(--tag-background);
+    color: var(--text-normal);
     border-radius: var(--radius-l);
     font-size: var(--font-smallest);
     font-weight: bold;
@@ -152,29 +158,33 @@
     color: var(--text-faint);
     display: inline-block;
     width: var(--size-4-6);
+    margin-left: calc(var(--size-4-6) * -1);
     padding-left: var(--size-4-1);
+    font-size: var(--font-ui-smaller);
   }
 
   .longform-remove-step-button {
-    display: flex;
-    width: var(--size-4-5);
-    height: 100%;
-    margin: 1px;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    background: var(--background-modifier-error);
+    --icon-size: var(--icon-s);
+    --icon-stroke: var(--icon-s-stroke-width);
+    flex-shrink: 0;
+    margin: var(--size-2-1);
+    padding: var(--size-2-2);
+  }
+
+  .longform-remove-step-button:hover,
+  .longform-remove-step-button:focus-visible {
+    color: var(--text-error);
   }
 
   .longform-compile-step p {
     margin: 0;
-    background: var(--background-primary);
+    line-height: var(--line-height-normal);
   }
 
   .longform-compile-step-description {
     font-size: var(--font-smallest);
     color: var(--text-muted);
-    padding: var(--size-4-2) var(--size-4-1) var(--size-4-2) var(--size-4-6);
+    padding: var(--size-4-2) var(--size-4-3) var(--size-4-2) var(--size-4-6);
   }
 
     .longform-compile-step-description .solo {
@@ -182,22 +192,26 @@
     }
 
   .longform-compile-step-options {
-    padding: var(--size-4-2) 0;
-    background: var(--background-primary);
+    padding: var(--size-4-1) 0 var(--size-4-3);
   }
 
   .longform-compile-step-options > div {
-    margin: 0 var(--size-4-2) 0 var(--size-4-6)
+    margin: 0 var(--size-4-3) 0 var(--size-4-6);
   }
 
   .longform-compile-step-option {
-    margin: 0 var(--size-4-4) var(--size-4-4) 0;
+    margin: 0 0 var(--size-4-4) 0;
+  }
+
+  .longform-compile-step-option:last-child {
+    margin-bottom: 0;
   }
 
   .longform-compile-step-option label {
     display: block;
     font-weight: 600;
     font-size: var(--font-smallest);
+    margin-bottom: var(--size-4-1);
   }
 
   .longform-compile-step-checkbox-container {
@@ -205,6 +219,16 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
+    margin-bottom: var(--size-2-1);
+  }
+
+  .longform-compile-step-checkbox-container label {
+    margin: 0;
+  }
+
+  .longform-compile-step-checkbox-container
+    + .longform-compile-step-option-description {
+    padding-left: calc(var(--checkbox-size) + var(--size-4-2));
   }
 
   .longform-compile-step-option input[type="text"] {
@@ -220,7 +244,7 @@
   }
 
   .longform-compile-step-option input[type="checkbox"] {
-    margin: 0 var(--size-4-2) var(--size-2-1) 0;
+    margin: 0 var(--size-4-2) 0 0;
   }
 
   .longform-compile-step-option input:focus {
@@ -229,17 +253,15 @@
 
   .longform-compile-step-option-description {
     font-size: var(--font-smallest);
-    line-height: 1em;
-    color: var(--text-faint);
+    color: var(--text-muted);
   }
 
   .longform-compile-step-error-container {
-    margin-top: var(--size-4-2);
+    padding: var(--size-4-2) var(--size-4-3) var(--size-4-2) var(--size-4-6);
   }
 
   .longform-compile-step-error {
     color: var(--text-error);
     font-size: var(--font-smallest);
-    line-height: 1em;
   }
 </style>
