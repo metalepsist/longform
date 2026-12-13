@@ -11,6 +11,7 @@
   import { latestDraft } from "src/model/draft-sort";
   import { Keymap, type PaneType } from "obsidian";
   import { t } from "src/i18n";
+  import { clickOnEnterOrSpace } from "src/view/keyboard";
 
   const openFileAtPath: (path: string, paneType: PaneType | boolean) => void =
     getContext("onSceneClick");
@@ -86,7 +87,13 @@
       {/if}
     </div>
     {#if $selectedDraft}
-      <div class="current-draft-path" on:click={(e) => onDraftClick(e)}>
+      <div
+        class="current-draft-path"
+        role="button"
+        tabindex="0"
+        on:click={(e) => onDraftClick(e)}
+        on:keydown={clickOnEnterOrSpace}
+      >
         {$selectedDraft.vaultPath}
       </div>
     {/if}
@@ -140,6 +147,11 @@
   .current-draft-path:hover {
     color: var(--text-accent);
     cursor: pointer;
+  }
+
+  .current-draft-path:focus-visible {
+    border-radius: var(--radius-s);
+    box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
   }
 
   #select-drafts {

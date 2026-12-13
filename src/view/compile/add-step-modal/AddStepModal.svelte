@@ -7,6 +7,7 @@
   } from "src/model/stores";
   import { getContext } from "svelte";
   import { t } from "src/i18n";
+  import { clickOnEnterOrSpace } from "src/view/keyboard";
 
   import { BUILTIN_STEPS } from "../../../compile/steps";
   import type {
@@ -43,7 +44,13 @@
   <h2>{t("builtInSteps")}</h2>
   <div class="longform-steps-grid">
     {#each BUILTIN_STEPS as step}
-      <div class="longform-compile-step" on:click={() => onStepClick(step)}>
+      <div
+        class="longform-compile-step"
+        role="button"
+        tabindex="0"
+        on:click={() => onStepClick(step)}
+        on:keydown={clickOnEnterOrSpace}
+      >
         <h3>{step.description.name}</h3>
         <div class="longform-step-pill-container">
           {#each step.description.availableKinds as kind}
@@ -60,7 +67,13 @@
     <h2>{t("userScriptSteps")}</h2>
     <div class="longform-steps-grid">
       {#each $userScriptSteps as step}
-        <div class="longform-compile-step" on:click={() => onStepClick(step)}>
+        <div
+          class="longform-compile-step"
+          role="button"
+          tabindex="0"
+          on:click={() => onStepClick(step)}
+          on:keydown={clickOnEnterOrSpace}
+        >
           <h3>{step.description.name}</h3>
           <div class="longform-step-pill-container">
             {#each step.description.availableKinds as kind}
@@ -107,6 +120,10 @@
 
   .longform-compile-step:hover {
     border-color: var(--text-accent);
+  }
+
+  .longform-compile-step:focus-visible {
+    box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
   }
 
   .longform-compile-step h3 {

@@ -12,6 +12,7 @@
   import SortableList from "../sortable/SortableList.svelte";
   import type { IndentedScene, MultipleSceneDraft } from "src/model/types";
   import Disclosure from "../components/Disclosure.svelte";
+  import { clickOnEnterOrSpace } from "src/view/keyboard";
   import { formatSceneNumber, numberScenes } from "src/model/draft-utils";
   import type { UndoManager } from "src/view/undo/undo-manager";
   import { cloneDeep } from "lodash";
@@ -369,19 +370,31 @@
         data-scene-status={item.status}
       >
         {#if item.collapsible}
-          <Disclosure
-            collapsed={collapsedItems.contains(item.id)}
+          <span
+            class="scene-disclosure"
+            role="button"
+            tabindex="0"
+            aria-expanded={!collapsedItems.contains(item.id)}
             on:click={() => {
               collapseItem(item.id);
               return false;
             }}
-          />
+            on:keydown={clickOnEnterOrSpace}
+          >
+            <Disclosure collapsed={collapsedItems.contains(item.id)} />
+            <span class="scene-disclosure-label"
+              >{t("nestedScenes")(`${item.name}`)}</span
+            >
+          </span>
         {/if}
         <div
           style="width: 100%;"
           data-scene-path={item.path}
           on:click={(e) =>
             typeof item.path === "string" ? onItemClick(item, e) : {}}
+          on:keydown={clickOnEnterOrSpace}
+          role="button"
+          tabindex="0"
         >
           {#if $pluginSettings.numberScenes}
             <span class="longform-scene-number">{numberLabel(item)}</span>
@@ -503,6 +516,26 @@
   .scene-container:active {
     background-color: inherit;
     color: var(--text-muted);
+  }
+
+  .scene-container > [role="button"]:focus-visible {
+    border-radius: var(--radius-s);
+    outline: 2px solid var(--background-modifier-border-focus);
+    outline-offset: var(--size-2-1);
+  }
+
+  .scene-container > .scene-disclosure:focus-visible {
+    outline-offset: var(--size-4-1);
+  }
+
+  /* Only for screen readers. An aria-label would add a tooltip in Obsidian. */
+  .scene-disclosure-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .longform-scene-number {

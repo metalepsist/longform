@@ -43,6 +43,7 @@ const translations = {
     addSceneAbove: "Add new scene above",
     addSceneBelow: "Add new scene below",
     ignoreScene: "Ignore note in Longform",
+    nestedScenes: (name: string) => `Scenes under "${name}"`,
     undidSceneReorder: "Undid scene reordering",
     redidSceneReorder: "Redid scene reordering",
 
@@ -322,6 +323,7 @@ const translations = {
     addSceneAbove: "위에 새 씬 추가",
     addSceneBelow: "아래에 새 씬 추가",
     ignoreScene: "Longform에서 이 노트 무시",
+    nestedScenes: (name: string) => `"${name}" 아래의 씬`,
     undidSceneReorder: "씬 순서 변경을 취소했습니다.",
     redidSceneReorder: "씬 순서 변경을 다시 적용했습니다.",
 

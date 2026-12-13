@@ -10,6 +10,7 @@
   } from "src/model/stores";
   import { getContext, onMount } from "svelte";
   import Disclosure from "../components/Disclosure.svelte";
+  import { clickOnEnterOrSpace } from "src/view/keyboard";
   import Icon from "../components/Icon.svelte";
   import { FileSuggest } from "../settings/file-suggest";
   import { FolderSuggest } from "../settings/folder-suggest";
@@ -200,9 +201,13 @@
     <div class="longform-project-section">
       <div
         class="longform-project-details-section-header"
+        role="button"
+        tabindex="0"
+        aria-expanded={showMetdata}
         on:click={() => {
           showMetdata = !showMetdata;
         }}
+        on:keydown={clickOnEnterOrSpace}
       >
         <Disclosure collapsed={!showMetdata} />
         <h4>{t("projectMetadataHeading")}</h4>
@@ -248,9 +253,13 @@
   <div class="longform-project-section word-counts">
     <div
       class="longform-project-details-section-header"
+      role="button"
+      tabindex="0"
+      aria-expanded={showWordCount}
       on:click={() => {
         showWordCount = !showWordCount;
       }}
+      on:keydown={clickOnEnterOrSpace}
     >
       <Disclosure collapsed={!showWordCount} />
       <h4>{wordCountHeading}</h4>
@@ -289,9 +298,13 @@
     <div class="drafts-title-container">
       <div
         class="longform-project-details-section-header"
+        role="button"
+        tabindex="0"
+        aria-expanded={showDrafts}
         on:click={() => {
           showDrafts = !showDrafts;
         }}
+        on:keydown={clickOnEnterOrSpace}
       >
         <Disclosure collapsed={!showDrafts} />
         <h4>{t("draftsHeading")}</h4>
@@ -339,11 +352,6 @@
     padding-top: var(--size-4-4);
   }
 
-  .longform-project-section .right-triangle {
-    margin-left: var(--size-4-1);
-    margin-right: var(--size-4-2);
-  }
-
   .longform-project-details-section-header {
     display: flex;
     flex-direction: row;
@@ -351,6 +359,12 @@
     align-items: center;
     cursor: pointer;
     margin-left: calc(var(--size-4-6) * -1);
+  }
+
+  .longform-project-details-section-header:focus-visible {
+    border-radius: var(--radius-s);
+    outline: 2px solid var(--background-modifier-border-focus);
+    outline-offset: var(--size-4-1);
   }
 
   h4 {
