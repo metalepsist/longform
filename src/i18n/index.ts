@@ -67,22 +67,18 @@ const translations = {
     // New Project dialog. The folder menu item is also named in noProjectsHint.
     createLongformProject: "Create Longform Project",
     newProjectHeading: "Create Project",
+    projectTypeLegend: "Project type",
     formatMulti: "Multi",
     formatSingle: "Single",
-    multiSceneIntro: {
-      before: "A ",
-      term: "multi-scene project",
-      after:
-        " is comprised of many ordered notes, called “scenes,” that you can combine together into your manuscript. It also includes an index file, the YAML frontmatter of which is used by Longform to track your project.",
-    },
-    multiSceneFolderDesc:
-      "Because this project type involves multiple notes, Longform will create an enclosing folder for your project and its scenes. You can always rename the folder, the index file, or both.",
-    singleSceneIntro: {
-      before: "A ",
-      term: "single-scene project",
-      after:
-        " is a single note, perhaps a short story or essay, that includes its own YAML frontmatter which is used by Longform to track your project.",
-    },
+    formatMultiDesc:
+      "Many ordered notes, called “scenes,” combined into one manuscript. For novels and screenplays.",
+    formatSingleDesc: "Everything in a single note. For short stories and essays.",
+    multiSceneDetail:
+      "Longform creates a folder for your scenes and an index file whose YAML frontmatter tracks the project. You can rename either at any time.",
+    singleSceneDetail:
+      "Longform creates one note and tracks the project in its YAML frontmatter.",
+    multiSceneTerm: "multi-scene project",
+    singleSceneTerm: "single-scene project",
     newProjectTitlePlaceholder: "My Project Title",
     newProjectSummary: { before: "You are creating a ", after: " at" },
 
@@ -346,22 +342,19 @@ const translations = {
     // New Project dialog. The folder menu item is also named in noProjectsHint.
     createLongformProject: "Longform 프로젝트 만들기",
     newProjectHeading: "프로젝트 만들기",
+    projectTypeLegend: "프로젝트 유형",
     formatMulti: "다중 씬",
     formatSingle: "단일 씬",
-    multiSceneIntro: {
-      before: "",
-      term: "다중 씬 프로젝트",
-      after:
-        "는 ‘씬’이라고 부르는 여러 노트를 순서대로 엮어 하나의 원고로 합칠 수 있는 프로젝트입니다. 인덱스 파일도 포함되며, Longform은 이 파일의 YAML 프론트매터로 프로젝트를 관리합니다.",
-    },
-    multiSceneFolderDesc:
-      "이 유형은 노트를 여러 개 사용하므로 Longform이 프로젝트와 씬을 담을 폴더를 만듭니다. 폴더와 인덱스 파일의 이름은 언제든지 바꿀 수 있습니다.",
-    singleSceneIntro: {
-      before: "",
-      term: "단일 씬 프로젝트",
-      after:
-        "는 단편 소설이나 에세이처럼 노트 하나로 이루어진 프로젝트입니다. Longform은 이 노트의 YAML 프론트매터로 프로젝트를 관리합니다.",
-    },
+    formatMultiDesc:
+      "‘씬’ 노트 여러 개를 순서대로 엮어 원고 하나로 합칩니다. 장편 소설이나 시나리오에 알맞습니다.",
+    formatSingleDesc:
+      "노트 하나에 전부 씁니다. 단편 소설이나 에세이에 알맞습니다.",
+    multiSceneDetail:
+      "씬을 담을 폴더와 인덱스 파일을 만들고, 인덱스 파일의 YAML 프론트매터로 프로젝트를 관리합니다. 폴더와 파일 이름은 언제든지 바꿀 수 있습니다.",
+    singleSceneDetail:
+      "노트 하나를 만들고, 그 노트의 YAML 프론트매터로 프로젝트를 관리합니다.",
+    multiSceneTerm: "다중 씬 프로젝트",
+    singleSceneTerm: "단일 씬 프로젝트",
     newProjectTitlePlaceholder: "내 프로젝트 제목",
     newProjectSummary: { before: "", after: "를 만듭니다. 경로:" },
 
