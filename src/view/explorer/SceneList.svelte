@@ -361,7 +361,7 @@
     >
       <div
         class="scene-container{item.hidden ? ' hidden' : ''}{item.collapsible ? ' collapsible' : ''}"
-        style="padding-left: calc(({item.indent} * var(--longform-explorer-indent-size)) + 6px {item.collapsible ? '' : '+ var(--size-4-4)'});"
+        style="--scene-indent-width: calc({item.indent} * var(--longform-explorer-indent-size)); padding-left: calc(var(--scene-indent-width) + 6px {item.collapsible ? '' : '+ var(--size-4-4)'});"
         class:selected={$activeFile && $activeFile.path === item.path}
         on:contextmenu|preventDefault={onContext}
         data-scene-path={item.path}
@@ -395,6 +395,9 @@
           on:keydown={clickOnEnterOrSpace}
           role="button"
           tabindex="0"
+          aria-current={$activeFile && $activeFile.path === item.path
+            ? "true"
+            : undefined}
         >
           {#if $pluginSettings.numberScenes}
             <span class="longform-scene-number">{numberLabel(item)}</span>
@@ -470,6 +473,7 @@
   }
 
   .scene-container {
+    position: relative;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -482,6 +486,17 @@
     line-height: var(--line-height-tight);
     padding: var(--size-4-1) var(--size-4-2);
     white-space: normal;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--longform-explorer-indent-size) - var(--border-width)),
+      var(--background-modifier-border)
+        calc(var(--longform-explorer-indent-size) - var(--border-width)),
+      var(--background-modifier-border) var(--longform-explorer-indent-size)
+    );
+    background-position: 6px 0;
+    background-repeat: no-repeat;
+    background-size: var(--scene-indent-width) 100%;
   }
 
   .scene-container.collapsible {
@@ -507,9 +522,30 @@
     margin-left: var(--size-4-2);
   }
 
-  .selected,
-  :not(.dragging) .scene-container:hover {
+  .scene-container > div[role="button"] {
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .scene-container.selected {
     background-color: var(--background-secondary-alt);
+    color: var(--text-normal);
+  }
+
+  .scene-container.selected::before {
+    content: "";
+    position: absolute;
+    top: var(--size-4-1);
+    bottom: var(--size-4-1);
+    left: var(--border-width);
+    width: var(--size-2-1);
+    border-radius: var(--radius-s);
+    background-color: var(--interactive-accent);
+  }
+
+  :not(.dragging) .scene-container:not(.selected):hover {
+    background-color: var(--background-modifier-hover);
     color: var(--text-normal);
   }
 
