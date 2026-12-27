@@ -71,16 +71,13 @@ const translations = {
     formatMulti: "Multi",
     formatSingle: "Single",
     formatMultiDesc:
-      "Many ordered notes, called “scenes,” combined into one manuscript. For novels and screenplays.",
-    formatSingleDesc: "Everything in a single note. For short stories and essays.",
-    multiSceneDetail:
-      "Longform creates a folder for your scenes and an index file whose YAML frontmatter tracks the project. You can rename either at any time.",
-    singleSceneDetail:
-      "Longform creates one note and tracks the project in its YAML frontmatter.",
-    multiSceneTerm: "multi-scene project",
-    singleSceneTerm: "single-scene project",
+      "Write a novel or screenplay as separate scene notes, then combine them in order.",
+    formatSingleDesc:
+      "Write a short story or essay from start to finish in one note.",
+    formatMultiFiles: "Creates a folder and an index file.",
+    formatSingleFiles: "Creates one file, with no folder.",
     newProjectTitlePlaceholder: "My Project Title",
-    newProjectSummary: { before: "You are creating a ", after: " at" },
+    newProjectPath: "Path",
 
     // Command names. Obsidian shows them after "Longform: ".
     commandCompileCurrent: "Compile current project with current workflow",
@@ -346,17 +343,12 @@ const translations = {
     formatMulti: "다중 씬",
     formatSingle: "단일 씬",
     formatMultiDesc:
-      "‘씬’ 노트 여러 개를 순서대로 엮어 원고 하나로 합칩니다. 장편 소설이나 시나리오에 알맞습니다.",
-    formatSingleDesc:
-      "노트 하나에 전부 씁니다. 단편 소설이나 에세이에 알맞습니다.",
-    multiSceneDetail:
-      "씬을 담을 폴더와 인덱스 파일을 만들고, 인덱스 파일의 YAML 프론트매터로 프로젝트를 관리합니다. 폴더와 파일 이름은 언제든지 바꿀 수 있습니다.",
-    singleSceneDetail:
-      "노트 하나를 만들고, 그 노트의 YAML 프론트매터로 프로젝트를 관리합니다.",
-    multiSceneTerm: "다중 씬 프로젝트",
-    singleSceneTerm: "단일 씬 프로젝트",
+      "장편 소설이나 시나리오를 씬별 노트로 나눠 쓰고 순서대로 합칩니다.",
+    formatSingleDesc: "단편 소설이나 에세이를 처음부터 끝까지 노트 하나에 씁니다.",
+    formatMultiFiles: "폴더와 인덱스 파일을 만듭니다.",
+    formatSingleFiles: "폴더 없이 파일 하나만 만듭니다.",
     newProjectTitlePlaceholder: "내 프로젝트 제목",
-    newProjectSummary: { before: "", after: "를 만듭니다. 경로:" },
+    newProjectPath: "경로",
 
     // Command names. Obsidian shows them after "Longform: ".
     commandCompileCurrent: "현재 프로젝트를 현재 워크플로로 컴파일",

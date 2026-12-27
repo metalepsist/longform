@@ -2,6 +2,7 @@
   import { normalizePath, type TFolder } from "obsidian";
   import { getContext } from "svelte";
   import { t } from "src/i18n";
+  import Icon from "../../components/Icon.svelte";
 
   export let parent: TFolder;
   let type: "scenes" | "single" = "scenes";
@@ -29,73 +30,57 @@
   function onCreateProject() {
     createProject(type, title, draftPath);
   }
+
+  const typeOptions = [
+    {
+      value: "scenes",
+      icon: "files",
+      name: t("formatMulti"),
+      desc: t("formatMultiDesc"),
+      files: t("formatMultiFiles"),
+    },
+    {
+      value: "single",
+      icon: "file-text",
+      name: t("formatSingle"),
+      desc: t("formatSingleDesc"),
+      files: t("formatSingleFiles"),
+    },
+  ];
 </script>
 
 <div class="new-project">
   <fieldset role="radiogroup">
     <legend class="field-label">{t("projectTypeLegend")}</legend>
     <div class="type-options">
-      <label class="type-option">
-        <input
-          type="radio"
-          name="longform-new-project-type"
-          value="scenes"
-          aria-labelledby="longform-type-scenes-name"
-          aria-describedby="longform-type-scenes-desc longform-type-scenes-detail"
-          bind:group={type}
-        />
-        <span class="type-card">
-          <span class="type-header">
-            <span class="type-name" id="longform-type-scenes-name"
-              >{t("formatMulti")}</span
+      {#each typeOptions as { value, icon, name, desc, files } (value)}
+        <label class="type-option">
+          <input
+            type="radio"
+            name="longform-new-project-type"
+            {value}
+            aria-labelledby={`longform-type-${value}-name`}
+            aria-describedby={`longform-type-${value}-desc longform-type-${value}-files`}
+            bind:group={type}
+          />
+          <span class="type-card">
+            <span class="type-header">
+              <span class="type-name" id={`longform-type-${value}-name`}
+                >{name}</span
+              >
+              <span class="type-icon" aria-hidden="true"
+                ><Icon iconName={icon} /></span
+              >
+            </span>
+            <span class="type-desc" id={`longform-type-${value}-desc`}
+              >{desc}</span
             >
-            <!-- Several pages in order, bound along one edge. -->
-            <svg viewBox="0 0 44 22" width="44" height="22" aria-hidden="true">
-              <rect x="1" y="1" width="11" height="15" rx="1.5" />
-              <rect x="16.5" y="1" width="11" height="15" rx="1.5" />
-              <rect x="32" y="1" width="11" height="15" rx="1.5" />
-              <path d="M1 20.5H43" />
-            </svg>
-          </span>
-          <span class="type-desc" id="longform-type-scenes-desc"
-            >{t("formatMultiDesc")}</span
-          >
-        </span>
-      </label>
-      <label class="type-option">
-        <input
-          type="radio"
-          name="longform-new-project-type"
-          value="single"
-          aria-labelledby="longform-type-single-name"
-          aria-describedby="longform-type-single-desc longform-type-single-detail"
-          bind:group={type}
-        />
-        <span class="type-card">
-          <span class="type-header">
-            <span class="type-name" id="longform-type-single-name"
-              >{t("formatSingle")}</span
+            <span class="type-files" id={`longform-type-${value}-files`}
+              >{files}</span
             >
-            <!-- One page that holds all of the text. -->
-            <svg viewBox="0 0 16 22" width="16" height="22" aria-hidden="true">
-              <rect x="1" y="1" width="14" height="19.5" rx="1.5" />
-              <path d="M4.5 6.5H11.5M4.5 10.5H11.5M4.5 14.5H9" />
-            </svg>
           </span>
-          <span class="type-desc" id="longform-type-single-desc"
-            >{t("formatSingleDesc")}</span
-          >
-        </span>
-      </label>
-    </div>
-    <!-- Both details share one grid cell, so switching type never moves the options. -->
-    <div class="type-details">
-      <p id="longform-type-scenes-detail" class:shown={type === "scenes"}>
-        {t("multiSceneDetail")}
-      </p>
-      <p id="longform-type-single-detail" class:shown={type === "single"}>
-        {t("singleSceneDetail")}
-      </p>
+        </label>
+      {/each}
     </div>
   </fieldset>
   <div>
@@ -116,12 +101,7 @@
   </div>
   {#if valid}
     <div class="project-creation-container">
-      <p class="create-project-prompt">
-        {t("newProjectSummary").before}<b
-          >{t(type === "scenes" ? "multiSceneTerm" : "singleSceneTerm")}</b
-        >{t("newProjectSummary").after}
-        <span class="target-path">{draftPath}</span>
-      </p>
+      <p class="target-path">{t("newProjectPath")} · {draftPath}</p>
       <button type="button" class="mod-cta" on:click={onCreateProject}
         >{t("create")}</button
       >
@@ -137,10 +117,6 @@
     gap: var(--size-4-6);
     word-break: keep-all;
     overflow-wrap: anywhere;
-  }
-
-  .new-project p {
-    margin: 0;
   }
 
   fieldset {
@@ -177,7 +153,7 @@
     /* Centered on the header row, inside the card's border and padding. */
     top: calc(
       var(--border-width) + var(--size-4-4) +
-        (var(--size-4-6) - var(--checkbox-size)) / 2
+        (var(--size-4-5) - var(--checkbox-size)) / 2
     );
     inset-inline-start: calc(var(--border-width) + var(--size-4-4));
     margin: 0;
@@ -193,6 +169,9 @@
     padding: var(--size-4-4);
     border: var(--border-width) solid var(--background-modifier-border);
     border-radius: var(--radius-m);
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+    line-height: var(--line-height-normal);
   }
 
   .type-header {
@@ -200,7 +179,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--size-4-2);
-    height: var(--size-4-6);
+    height: var(--size-4-5);
     padding-inline-start: calc(var(--checkbox-size) + var(--size-4-2));
   }
 
@@ -210,20 +189,16 @@
     font-weight: var(--font-semibold);
   }
 
-  .type-desc,
-  .type-details,
-  .create-project-prompt {
-    color: var(--text-muted);
-    font-size: var(--font-ui-small);
-    line-height: var(--line-height-normal);
+  .type-icon {
+    --icon-size: var(--size-4-5);
+    display: flex;
+    flex-shrink: 0;
   }
 
-  .type-card svg {
-    flex-shrink: 0;
-    fill: none;
-    stroke: var(--text-faint);
-    stroke-width: 1.5;
-    stroke-linecap: round;
+  /* Lines up across both cards when one description is longer. */
+  .type-files {
+    margin-top: auto;
+    font-size: var(--font-ui-smaller);
   }
 
   .type-option:hover .type-card {
@@ -239,32 +214,18 @@
     background-color: var(--background-modifier-active-hover);
   }
 
-  .type-option input:checked + .type-card svg {
-    stroke: var(--interactive-accent);
+  .type-option input:checked + .type-card .type-icon {
+    color: var(--interactive-accent);
   }
 
-  /* The ring goes around the whole option instead of the small radio. */
+  /* One ring, drawn over the card's own border, instead of a ring on the radio. */
   .type-option input:focus-visible {
     box-shadow: none;
   }
 
   .type-option input:focus-visible + .type-card {
     outline: 2px solid var(--interactive-accent);
-    outline-offset: 2px;
-  }
-
-  .type-details {
-    display: grid;
-    margin-top: var(--size-4-3);
-  }
-
-  .type-details p {
-    grid-area: 1 / 1;
-    visibility: hidden;
-  }
-
-  .type-details p.shown {
-    visibility: visible;
+    outline-offset: calc(-1 * var(--border-width));
   }
 
   input[type="text"] {
@@ -277,23 +238,18 @@
   .project-creation-container {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: flex-end;
     gap: var(--size-4-4);
   }
 
-  .create-project-prompt {
+  .target-path {
     flex: 1 1 14rem;
     min-width: 0;
-  }
-
-  .create-project-prompt b {
-    font-weight: var(--font-semibold);
-  }
-
-  .target-path {
-    display: block;
-    color: var(--text-normal);
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--font-ui-smaller);
+    line-height: var(--line-height-normal);
   }
 
   .project-creation-container button {
