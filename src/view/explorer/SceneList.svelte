@@ -486,17 +486,31 @@
     line-height: var(--line-height-tight);
     padding: var(--size-4-1) var(--size-4-2);
     white-space: normal;
+    /* One guide per level of indent, under the center of that level's chevron. */
+    --scene-chevron-center: 8px;
+    --scene-guide-width: var(--nav-indentation-guide-width, 1px);
+    --scene-guide-color: var(
+      --nav-indentation-guide-color,
+      var(--background-modifier-border)
+    );
     background-image: repeating-linear-gradient(
       to right,
-      transparent 0,
-      transparent calc(var(--longform-explorer-indent-size) - var(--border-width)),
-      var(--background-modifier-border)
-        calc(var(--longform-explorer-indent-size) - var(--border-width)),
-      var(--background-modifier-border) var(--longform-explorer-indent-size)
+      var(--scene-guide-color) 0,
+      var(--scene-guide-color) var(--scene-guide-width),
+      transparent var(--scene-guide-width),
+      transparent var(--longform-explorer-indent-size)
     );
-    background-position: 6px 0;
     background-repeat: no-repeat;
-    background-size: var(--scene-indent-width) 100%;
+    /* Covers the row's border too, so guides don't break between rows. */
+    background-position: calc(
+        var(--scene-chevron-center) - var(--scene-guide-width) / 2
+      )
+      calc(var(--border-width) * -1);
+    /* Half a step short, so rounding can't paint a faint extra guide at the end. */
+    background-size: calc(
+        var(--scene-indent-width) - var(--longform-explorer-indent-size) / 2
+      )
+      calc(100% + var(--border-width) * 2);
   }
 
   .scene-container.collapsible {
@@ -560,8 +574,34 @@
     outline-offset: var(--size-2-1);
   }
 
+  .scene-disclosure {
+    position: relative;
+  }
+
+  /* A 24px hit area centered on the chevron. */
+  .scene-disclosure::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+  }
+
+  .scene-disclosure:hover :global(.svg-icon) {
+    color: var(--text-normal);
+  }
+
+  /* Draw the focus ring on the hit area, so it is centered on the chevron. */
   .scene-container > .scene-disclosure:focus-visible {
-    outline-offset: var(--size-4-1);
+    outline: none;
+  }
+
+  .scene-disclosure:focus-visible::after {
+    border-radius: var(--radius-s);
+    outline: 2px solid var(--background-modifier-border-focus);
+    outline-offset: -2px;
   }
 
   /* Only for screen readers. An aria-label would add a tooltip in Obsidian. */
