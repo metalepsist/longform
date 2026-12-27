@@ -67,24 +67,17 @@ const translations = {
     // New Project dialog. The folder menu item is also named in noProjectsHint.
     createLongformProject: "Create Longform Project",
     newProjectHeading: "Create Project",
+    projectTypeLegend: "Project type",
     formatMulti: "Multi",
     formatSingle: "Single",
-    multiSceneIntro: {
-      before: "A ",
-      term: "multi-scene project",
-      after:
-        " is comprised of many ordered notes, called “scenes,” that you can combine together into your manuscript. It also includes an index file, the YAML frontmatter of which is used by Longform to track your project.",
-    },
-    multiSceneFolderDesc:
-      "Because this project type involves multiple notes, Longform will create an enclosing folder for your project and its scenes. You can always rename the folder, the index file, or both.",
-    singleSceneIntro: {
-      before: "A ",
-      term: "single-scene project",
-      after:
-        " is a single note, perhaps a short story or essay, that includes its own YAML frontmatter which is used by Longform to track your project.",
-    },
+    formatMultiDesc:
+      "Write a novel or screenplay as separate scene notes, then combine them in order.",
+    formatSingleDesc:
+      "Write a short story or essay from start to finish in one note.",
+    formatMultiFiles: "Creates a folder and an index file.",
+    formatSingleFiles: "Creates one file, with no folder.",
     newProjectTitlePlaceholder: "My Project Title",
-    newProjectSummary: { before: "You are creating a ", after: " at" },
+    newProjectPath: "Path",
 
     // Command names. Obsidian shows them after "Longform: ".
     commandCompileCurrent: "Compile current project with current workflow",
@@ -346,24 +339,16 @@ const translations = {
     // New Project dialog. The folder menu item is also named in noProjectsHint.
     createLongformProject: "Longform 프로젝트 만들기",
     newProjectHeading: "프로젝트 만들기",
+    projectTypeLegend: "프로젝트 유형",
     formatMulti: "다중 씬",
     formatSingle: "단일 씬",
-    multiSceneIntro: {
-      before: "",
-      term: "다중 씬 프로젝트",
-      after:
-        "는 ‘씬’이라고 부르는 여러 노트를 순서대로 엮어 하나의 원고로 합칠 수 있는 프로젝트입니다. 인덱스 파일도 포함되며, Longform은 이 파일의 YAML 프론트매터로 프로젝트를 관리합니다.",
-    },
-    multiSceneFolderDesc:
-      "이 유형은 노트를 여러 개 사용하므로 Longform이 프로젝트와 씬을 담을 폴더를 만듭니다. 폴더와 인덱스 파일의 이름은 언제든지 바꿀 수 있습니다.",
-    singleSceneIntro: {
-      before: "",
-      term: "단일 씬 프로젝트",
-      after:
-        "는 단편 소설이나 에세이처럼 노트 하나로 이루어진 프로젝트입니다. Longform은 이 노트의 YAML 프론트매터로 프로젝트를 관리합니다.",
-    },
+    formatMultiDesc:
+      "장편 소설이나 시나리오를 씬별 노트로 나눠 쓰고 순서대로 합칩니다.",
+    formatSingleDesc: "단편 소설이나 에세이를 처음부터 끝까지 노트 하나에 씁니다.",
+    formatMultiFiles: "폴더와 인덱스 파일을 만듭니다.",
+    formatSingleFiles: "폴더 없이 파일 하나만 만듭니다.",
     newProjectTitlePlaceholder: "내 프로젝트 제목",
-    newProjectSummary: { before: "", after: "를 만듭니다. 경로:" },
+    newProjectPath: "경로",
 
     // Command names. Obsidian shows them after "Longform: ".
     commandCompileCurrent: "현재 프로젝트를 현재 워크플로로 컴파일",
